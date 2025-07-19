@@ -71,7 +71,113 @@ sap.ui.define([
 			var aFilters = this._getFilters();
 
 			binding.filters = binding.filters.concat(aFilters);
+		},		
+		onBeforeRebindTransformadores: function (oEvent) {
+			const oBindingParams = oEvent.getParameter("bindingParams");
+		
+			// Creamos el array de filtros
+			const aFilters = [];
+		
+			// Filtro fijo por Tipo
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "TR"));
+		
+			// Filtro por Empresa desde el modelo
+			const sEmpresa = this.getView().getModel("viewModel").getProperty("/sociedad");
+			if (sEmpresa) {
+				aFilters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
+			}
+		
+			// Asignamos los filtros al binding
+			oBindingParams.filters = aFilters;
 		},
+		
+		onBeforeRebindReactores: function (oEvent) {
+			const oBindingParams = oEvent.getParameter("bindingParams");
+		
+			// Creamos el array de filtros
+			const aFilters = [];
+		
+			// Filtro fijo por Tipo
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "RT"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "RL"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "RB"));
+		
+			// Filtro por Empresa desde el modelo
+			const sEmpresa = this.getView().getModel("viewModel").getProperty("/sociedad");
+			if (sEmpresa) {
+				aFilters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
+			}
+		
+			// Asignamos los filtros al binding
+			oBindingParams.filters = aFilters;
+		},
+		
+		
+		onBeforeRebindLineas: function (oEvent) {
+			const oBindingParams = oEvent.getParameter("bindingParams");
+		
+			// Creamos el array de filtros
+			const aFilters = [];
+		
+			// Filtro fijo por Tipo
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L1"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L2"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L3"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L4"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L5"));
+		
+			// Filtro por Empresa desde el modelo
+			const sEmpresa = this.getView().getModel("viewModel").getProperty("/sociedad");
+			if (sEmpresa) {
+				aFilters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
+			}
+		
+			// Asignamos los filtros al binding
+			oBindingParams.filters = aFilters;
+		},onBeforeRebindConexiones: function (oEvent) {
+			const oBindingParams = oEvent.getParameter("bindingParams");
+		
+			// Creamos el array de filtros
+			const aFilters = [];
+		
+			// Filtro fijo por Tipo
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "P1"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "P2"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L3"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L4"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "P5"));
+		
+			// Filtro por Empresa desde el modelo
+			const sEmpresa = this.getView().getModel("viewModel").getProperty("/sociedad");
+			if (sEmpresa) {
+				aFilters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
+			}
+		
+			// Asignamos los filtros al binding
+			oBindingParams.filters = aFilters;
+		},onBeforeRebindAutomatismos: function (oEvent) {
+			const oBindingParams = oEvent.getParameter("bindingParams");
+		
+			// Creamos el array de filtros
+			const aFilters = [];
+		
+			// Filtro fijo por Tipo
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L1"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L2"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L3"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L4"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L5"));
+		
+			// Filtro por Empresa desde el modelo
+			const sEmpresa = this.getView().getModel("viewModel").getProperty("/sociedad");
+			if (sEmpresa) {
+				aFilters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
+			}
+		
+			// Asignamos los filtros al binding
+			oBindingParams.filters = aFilters;
+		},
+		
 		
 		onEditarEquipo: function(oEvent){
 			var oData = oEvent.getSource().getBindingContext().getObject(),
@@ -266,12 +372,24 @@ sap.ui.define([
 		},
 		
 		_afterSelectEmpresa: function(){
+			const oView = this.getView()
+			
 			var sEmpresa = this.getModel("viewModel").getProperty("/sociedad"),
 				oSmartFilterBar = this.getView().byId("idSmartFilterBar");
-			this.getView().byId("idSmartTable").rebindTable();
+			
+				//this.getView().byId("idSmartTable").rebindTable();
+			
+			oView.byId("transformadoresSmartTable").rebindTable();
+			oView.byId("reactoresSmartTable").rebindTable();
+			oView.byId("lineasSmartTable").rebindTable();
+			oView.byId("conexionesSmartTable").rebindTable();
+			oView.byId("automatismosSmartTable").rebindTable();
+			
 			let aFilters = [];
-            aFilters.push(new Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
-            oSmartFilterBar.getControlByKey("Regionpenalidades").getBinding("items").filter(aFilters);
+            
+			aFilters.push(new Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
+            
+			oSmartFilterBar.getControlByKey("Regionpenalidades").getBinding("items").filter(aFilters);
             oSmartFilterBar.getControlByKey("Tipoequipo").getBinding("items").filter(aFilters);
 		}
 	});
