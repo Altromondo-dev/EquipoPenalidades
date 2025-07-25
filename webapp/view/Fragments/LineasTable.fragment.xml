@@ -11,7 +11,7 @@
 		direction="Column"
 		showRowCount="true"
 		tableType="ResponsiveTable"
-		header="{i18n>tb_title}"
+		header="{i18n>tb_titleLineas}"
 		enableAutoBinding="true"
 		id="lineasSmartTable"
 		showFullScreenButton="false"
@@ -25,14 +25,24 @@
 	<table:Table class="customGridTable" rowActionCount="1" selectionMode="None" selectionBehavior="RowOnly" visibleRowCount="8" ariaLabelledBy="title" alternateRowColors="true"
 										visibleRowCountMode="Interactive">
 										<table:columns>
-											<table:Column width="4rem" filterProperty="Empresa" sortProperty="Empresa" hAlign="Center">
-												<Label text="{i18n>tb_empresa}" wrapping="true" design="Bold" textAlign="Center"/>
+											<!-- <table:Column width="4rem" filterProperty="Empresa" sortProperty="Empresa" hAlign="Center">
+											 <Label text="{i18n>tb_empresa}" wrapping="true" design="Bold" textAlign="Center"/>
 												<table:customData>
 													<core:CustomData key="p13nData"
 														value='\{"columnKey": "Empresa","columnIndex":"10", "isCurrency": false, "leadingProperty": "Empresa", "sortProperty": "Empresa", "filterProperty": "Empresa", "type": "string" }'/>
-												</table:customData>
+												</table:customData> 
 												<table:template>
 													<ObjectIdentifier title="{Empresa}"/>
+												</table:template>
+											</table:Column> -->
+											<table:Column width="11rem" filterProperty="Nemo" sortProperty="Nemo">
+												<Label text="{i18n>tb_nemo}" wrapping="true" design="Bold"/>
+												<table:customData>
+													<core:CustomData key="p13nData"
+														value='\{"columnKey": "Nemo","columnIndex":"10", "isCurrency": false, "leadingProperty": "Nemo", "sortProperty": "Nemo", "filterProperty": "Nemo", "type": "string" }'/>
+												</table:customData>
+												<table:template>
+													<ObjectAttribute text="{Nemo}"/>
 												</table:template>
 											</table:Column>
 											<table:Column width="7rem" filterProperty="Codigoequipo" sortProperty="Codigoequipo">
@@ -165,16 +175,6 @@
 												</table:customData>
 												<table:template>
 													<ObjectAttribute text="{EmpresaInt}"/>
-												</table:template>
-											</table:Column>
-											<table:Column width="11rem" filterProperty="Nemo" sortProperty="Nemo">
-												<Label text="{i18n>tb_nemo}" wrapping="true" design="Bold"/>
-												<table:customData>
-													<core:CustomData key="p13nData"
-														value='\{"columnKey": "Nemo","columnIndex":"140", "isCurrency": false, "leadingProperty": "Nemo", "sortProperty": "Nemo", "filterProperty": "Nemo", "type": "string" }'/>
-												</table:customData>
-												<table:template>
-													<ObjectAttribute text="{Nemo}"/>
 												</table:template>
 											</table:Column>
 											<table:Column width="11rem" filterProperty="Regionpenalidades" sortProperty="Regionpenalidades">

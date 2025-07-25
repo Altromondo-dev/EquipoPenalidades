@@ -22,6 +22,13 @@
           "localUri": "localService/metadata.xml"
         }
       },
+        "Z_SCP_PENALIDADES_SRV": {
+          "uri": "/sap/opu/odata/sap/Z_SCP_PENALIDADES_SRV/",
+          "type": "OData",
+          "settings": {
+            "localUri": "localService/metadata.xml"
+          }
+        },
       "Desplegables": {
         "uri": "model/Desplegables.json",
         "type": "JSON"
@@ -33,7 +40,7 @@
           "semanticObject": "EquiposPenalidades",
           "action": "Display",
           "title": "{{flpTitle}}",
-          "icon": "sap-icon://add-equipment",
+          "icon": "sap-icon://filter-analytics",
           "signature": {
             "parameters": {},
             "additionalParameters": "allowed"
@@ -94,6 +101,16 @@
           "defaultCountMode": "Request"
         },
         "dataSource": "Z_SCP_OPERACIONES_SRV",
+        "preload": true
+      },
+      "penalidades": {
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "defaultOperationMode": "Server",
+          "defaultBindingMode": "OneWay",
+          "defaultCountMode": "Request"
+        },
+        "dataSource": "Z_SCP_PENALIDADES_SRV",
         "preload": true
       },
       "Desplegables": {

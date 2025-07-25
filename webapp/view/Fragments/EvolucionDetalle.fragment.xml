@@ -1,0 +1,23 @@
+<Dialog
+    id="detalleHistoricoDialog"
+    title="Detalle del Histórico"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    
+    <VBox>
+        <Text text="Código de Equipo:" />
+        <Text text="{detalleHistoricoModel>Codigoequipo}" />
+        
+        <Text text="Fecha:" />
+        <Text text="{detalleHistoricoModel>Fecha}" />
+
+        <Text text="Descripción:" />
+        <Text text="{detalleHistoricoModel>Descripcion}" />
+
+        <!-- Agregá más campos aquí según los datos disponibles -->
+    </VBox>
+
+    <beginButton>
+        <Button text="Cerrar" press=".onCloseDetalleHistoricoDialog"/>
+    </beginButton>
+</Dialog>

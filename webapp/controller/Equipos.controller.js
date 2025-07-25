@@ -11,17 +11,17 @@ sap.ui.define([
 
 	return BaseController.extend("Transener.Operaciones.EquiposPenalidades.controller.Equipos", {
 		formatter: formatter,
-		
+
 		//------------------------------ Metodos Ciclo de vida -------------------------------------
 		onInit: function () {
 			this.getView().setModel(new JSONModel({
 				sizeDetail: "0%",
 				sociedad: ""
 			}), "viewModel");
-			
+
 			var oFilter = this.getView().byId("idSmartFilterBar"),
 				that = this;
-				
+
 			// oFilter.addEventDelegate({
 			// 	"onAfterRendering": function(oEvent) {
 			// 		var oResourceBundle = that.getOwnerComponent().getModel("i18n").getResourceBundle();
@@ -30,165 +30,166 @@ sap.ui.define([
 			// 		oButton.setIcon("sap-icon://filter");
 			// 		}
 			// });
+
 		},
-		
-		onAfterRendering: function(){
+
+		onAfterRendering: function () {
 			this._loadSociety();
 		},
-		
+
 		//------------------------------ Metodos Públicos ------------------------------------------
-		onBeforeRebindTable: function(oEvent){
+		onBeforeRebindTable: function (oEvent) {
 			var binding = oEvent.getParameter("bindingParams");
-			
+
 			//corregir fecha cuando se elige un valor individual
-            function fixFilterFecha(oFilter) {
-                try {
-                    if (oFilter.sPath.indexOf("Desde") >= 0 || oFilter.sPath.indexOf("Hasta") >= 0) {
-                        if (oFilter.sOperator === "LE") {
-                            // Hasta - solo value1 como maximo
-                            oFilter.oValue1.setMinutes(oFilter.oValue1.getMinutes() - oFilter.oValue1.getTimezoneOffset());
-                        } else {
-                            oFilter.oValue1.setMinutes(oFilter.oValue1.getMinutes() + oFilter.oValue1.getTimezoneOffset());
-                            oFilter.oValue2.setMinutes(oFilter.oValue2.getMinutes() - oFilter.oValue2.getTimezoneOffset());
-                        }
-                    }
-                } catch (e) { }
-            }
+			function fixFilterFecha(oFilter) {
+				try {
+					if (oFilter.sPath.indexOf("Desde") >= 0 || oFilter.sPath.indexOf("Hasta") >= 0) {
+						if (oFilter.sOperator === "LE") {
+							// Hasta - solo value1 como maximo
+							oFilter.oValue1.setMinutes(oFilter.oValue1.getMinutes() - oFilter.oValue1.getTimezoneOffset());
+						} else {
+							oFilter.oValue1.setMinutes(oFilter.oValue1.getMinutes() + oFilter.oValue1.getTimezoneOffset());
+							oFilter.oValue2.setMinutes(oFilter.oValue2.getMinutes() - oFilter.oValue2.getTimezoneOffset());
+						}
+					}
+				} catch (e) { }
+			}
 
-            function fixLoop(aFilters) {
-                for (var i of aFilters) {
-                    if (i.aFilters && i.aFilters.length > 0) {
-                        fixLoop(i.aFilters);
-                    } else {
-                        fixFilterFecha(i);
-                    }
-                }
-            }
+			function fixLoop(aFilters) {
+				for (var i of aFilters) {
+					if (i.aFilters && i.aFilters.length > 0) {
+						fixLoop(i.aFilters);
+					} else {
+						fixFilterFecha(i);
+					}
+				}
+			}
 
-            fixLoop(binding.filters);
+			fixLoop(binding.filters);
 
 			//get custom filters
 			var aFilters = this._getFilters();
 
 			binding.filters = binding.filters.concat(aFilters);
-		},		
+		},
 		onBeforeRebindTransformadores: function (oEvent) {
 			const oBindingParams = oEvent.getParameter("bindingParams");
-		
+
 			// Creamos el array de filtros
 			const aFilters = [];
-		
+
 			// Filtro fijo por Tipo
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "TR"));
-		
+
 			// Filtro por Empresa desde el modelo
 			const sEmpresa = this.getView().getModel("viewModel").getProperty("/sociedad");
 			if (sEmpresa) {
 				aFilters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
 			}
-		
+
 			// Asignamos los filtros al binding
 			oBindingParams.filters = aFilters;
 		},
-		
+
 		onBeforeRebindReactores: function (oEvent) {
 			const oBindingParams = oEvent.getParameter("bindingParams");
-		
+
 			// Creamos el array de filtros
 			const aFilters = [];
-		
+
 			// Filtro fijo por Tipo
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "RT"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "RL"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "RB"));
-		
+
 			// Filtro por Empresa desde el modelo
 			const sEmpresa = this.getView().getModel("viewModel").getProperty("/sociedad");
 			if (sEmpresa) {
 				aFilters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
 			}
-		
+
 			// Asignamos los filtros al binding
 			oBindingParams.filters = aFilters;
 		},
-		
-		
+
+
 		onBeforeRebindLineas: function (oEvent) {
 			const oBindingParams = oEvent.getParameter("bindingParams");
-		
+
 			// Creamos el array de filtros
 			const aFilters = [];
-		
+
 			// Filtro fijo por Tipo
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L1"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L2"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L3"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L4"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L5"));
-		
+
 			// Filtro por Empresa desde el modelo
 			const sEmpresa = this.getView().getModel("viewModel").getProperty("/sociedad");
 			if (sEmpresa) {
 				aFilters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
 			}
-		
+
 			// Asignamos los filtros al binding
 			oBindingParams.filters = aFilters;
-		},onBeforeRebindConexiones: function (oEvent) {
+		}, onBeforeRebindConexiones: function (oEvent) {
 			const oBindingParams = oEvent.getParameter("bindingParams");
-		
+
 			// Creamos el array de filtros
 			const aFilters = [];
-		
+
 			// Filtro fijo por Tipo
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "P1"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "P2"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L3"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L4"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "P5"));
-		
+
 			// Filtro por Empresa desde el modelo
 			const sEmpresa = this.getView().getModel("viewModel").getProperty("/sociedad");
 			if (sEmpresa) {
 				aFilters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
 			}
-		
+
 			// Asignamos los filtros al binding
 			oBindingParams.filters = aFilters;
-		},onBeforeRebindAutomatismos: function (oEvent) {
+		}, onBeforeRebindAutomatismos: function (oEvent) {
 			const oBindingParams = oEvent.getParameter("bindingParams");
-		
+
 			// Creamos el array de filtros
 			const aFilters = [];
-		
+
 			// Filtro fijo por Tipo
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L1"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L2"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L3"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L4"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L5"));
-		
+
 			// Filtro por Empresa desde el modelo
 			const sEmpresa = this.getView().getModel("viewModel").getProperty("/sociedad");
 			if (sEmpresa) {
 				aFilters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
 			}
-		
+
 			// Asignamos los filtros al binding
 			oBindingParams.filters = aFilters;
 		},
-		
-		
-		onEditarEquipo: function(oEvent){
+
+
+		onEditarEquipo: function (oEvent) {
 			var oData = oEvent.getSource().getBindingContext().getObject(),
 				oView = this.getView();
-			
+
 			// //formatear campo regulado
 			// oData.Regulado === 'R' ? oData.Regulado = true : oData.Regulado = false;
-			
+
 			//formatear campo remuneracion
 			oData.Remuneracion === 'X' ? oData.Remuneracion = true : oData.Remuneracion = false;
-			
+
 			Fragment.load({
 				name: "Transener.Operaciones.EquiposPenalidades.view.Fragments.EditarEquipo",
 				id: oView.getId(),
@@ -205,66 +206,155 @@ sap.ui.define([
 					//filtro region penalidades por empresa seleccionada
 					var sEmpresa = this.getModel("viewModel").getProperty("/sociedad");
 					let aFilters = [];
-		            aFilters.push(new Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
-		            this.getView().byId("selectPenalidades").getBinding("items").filter(aFilters);
-		            this.getView().byId("selectTension").getBinding("items").filter(aFilters);
-		            this.getView().byId("selectNemo").getBinding("items").filter(aFilters);
+					aFilters.push(new Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
+					this.getView().byId("selectPenalidades").getBinding("items").filter(aFilters);
+					this.getView().byId("selectTension").getBinding("items").filter(aFilters);
+					this.getView().byId("selectNemo").getBinding("items").filter(aFilters);
 				}.bind(this));
 
 				this._oDialogEdit.open();
 			}.bind(this));
 		},
-		
+
 		onCancelarEditar: function () {
 			this._oDialogEdit.close();
 		},
-		
-		onGuardarEquipo: function(){
+
+		onGuardarEquipo: function () {
 			var oData = this._oDialogEdit.getModel("editModel").getData(),
 				sPath = this.getModel().createKey("/EquiposPenalidadesSet", {
 					Empresa: oData.Empresa,
 					Codigoequipo: oData.Codigoequipo,
 					Desde: oData.Desde
 				});
-	
+
 			// //formateo campo regulado	
 			// oData.Regulado ? oData.Regulado = 'R' : oData.Regulado = 'N';
-			
+
 			//formateo campo remuneracion	
 			oData.Remuneracion ? oData.Remuneracion = 'X' : oData.Remuneracion = '';
-			
+
 			this._oDialogEdit.setBusy(true);
 			this.getModel().update(sPath, oData, {
-				success: function(){
+				success: function () {
 					MessageBox.success(this.getResourceBundle().getText("ed_msg_exito"));
 					this._oDialogEdit.setBusy(false);
 					this._oDialogEdit.close();
 				}.bind(this),
-				error: function(){
+				error: function () {
 					MessageBox.error(this.getResourceBundle().getText("ed_msg_error"));
 					this._oDialogEdit.setBusy(false);
 				}.bind(this)
 			});
 		},
-		
-		onVerDetalle: function(oEvent){
+
+		onVerDetalle: function (oEvent) {
 			// var oContext = oEvent.getSource().getBindingContext(), //responsive table 
 			var oContext = oEvent.getParameter("rowBindingContext");//grid table
-			
-			if(oContext){
+
+			if (oContext) {
 				var sPath = oContext.getPath();
 				this.getView().byId("boxDetalle").bindObject(sPath);
-				this.getView().getModel("viewModel").setProperty("/sizeDetail", "30%");	
+				this.getView().getModel("viewModel").setProperty("/sizeDetail", "30%");
 			} else {
-				this.getView().getModel("viewModel").setProperty("/sizeDetail", "0%");	
+				this.getView().getModel("viewModel").setProperty("/sizeDetail", "0%");
 			}
 		},
-		
-		onOcultarDetalle: function(){
+		onEvolucionEquipo: function () {
+			const oEditModelData = this._oDialogEdit.getModel("editModel").getData();
+			const sCodigoEquipo = oEditModelData.Codigoequipo;
+
+			console.log("Código de equipo:", sCodigoEquipo);
+
+			const oModel = this.getView().getModel("penalidades");
+			oModel.setUseBatch(false);
+
+			const oFilter = new sap.ui.model.Filter("CODIGOEQUIPO", sap.ui.model.FilterOperator.EQ, sCodigoEquipo);
+
+			oModel.read("/HistoricoEquipoSet", {
+				filters: [oFilter],
+				success: (oData) => {
+					if (oData.results && oData.results.length > 0) {
+						const oJSONModel = new sap.ui.model.json.JSONModel(oData.results);
+						this.getView().setModel(oJSONModel, "historicoEquipoModel");
+
+						// Abrir el diálogo solo si hay datos
+						if (!this._oHistoricoDialog) {
+							this._oHistoricoDialog = sap.ui.xmlfragment("Transener.Operaciones.EquiposPenalidades.view.Fragments.EvolucionEquipo", this);
+							this.getView().addDependent(this._oHistoricoDialog);
+						}
+						this._oHistoricoDialog.open();
+					} else {
+						const oData = {
+							results: [
+								{
+									Fecha: "2024-07-01",
+									Descripcion: "Mantenimiento preventivo",
+									Detalle: "Se realizó cambio de filtro y revisión general.",
+									Id: "1"
+								},
+								{
+									Fecha: "2024-06-15",
+									Descripcion: "Falla detectada",
+									Detalle: "Se encontró una fuga en la válvula principal.",
+									Id: "2"
+								}
+							]
+						};
+					
+						const oJSONModel = new sap.ui.model.json.JSONModel(oData.results);
+						this.getView().setModel(oJSONModel, "historicoEquipoModel");
+
+						this._oHistoricoDialog = sap.ui.xmlfragment("Transener.Operaciones.EquiposPenalidades.view.Fragments.EvolucionEquipo", this);
+						this.getView().addDependent(this._oHistoricoDialog);
+						this._oHistoricoDialog.open();
+					}
+				},
+				error: (oError) => {
+					console.error("Error al leer HistoricoEquipo", oError);
+					sap.m.MessageToast.show("Error al cargar histórico");
+				}
+			});
+		}
+
+
+		, onCloseHistoricoDialog: function () {
+			this._oHistoricoDialog.close();
+		}, onVerDetalleHistorico: function (oEvent) {
+			const oItem = oEvent.getSource().getParent(); // ColumnListItem
+			const oContext = oItem.getBindingContext("historicoEquipoModel");
+			const oData = oContext.getObject();
+
+			// Guardar los datos en un modelo para el detalle
+			const oDetailModel = new sap.ui.model.json.JSONModel(oData);
+			this.getView().setModel(oDetailModel, "detalleHistoricoModel");
+
+			// Abrir el dialogo de detalles (asegurate de cargarlo si no está)
+			if (!this._oDetalleHistoricoDialog) {
+				sap.ui.core.Fragment.load({
+					name: "Transener.Operaciones.EquiposPenalidades.view.Fragments.EvolucionDetalle",
+					id: this.getView().getId(),
+					controller: this
+				}).then((oDialog) => {
+					this._oDetalleHistoricoDialog = oDialog;
+					this.getView().addDependent(oDialog);
+					oDialog.open();
+				});
+			} else {
+				this._oDetalleHistoricoDialog.open();
+			}
+		}
+		,
+
+
+		onOcultarDetalle: function () {
 			this.getView().getModel("viewModel").setProperty("/sizeDetail", "0%");
 		},
-		
-		onGuardarEmpresa: function(){
+		onCloseDetalleHistoricoDialog: function () {
+			this._oDetalleHistoricoDialog.close();
+		}
+		,
+		onGuardarEmpresa: function () {
 			var society = this.getModel("viewModel").getProperty("/sociedad");
 			if (society) {
 				this._oDialogEmpresas.close();
@@ -273,9 +363,9 @@ sap.ui.define([
 				MessageBox.information("Debe seleccionar una empresa!", {
 					title: "Selección de Empresa"
 				});
-			}	
+			}
 		},
-		
+
 		onLimpiarFiltros: function (oEvt) {
 			// this.getView().getModel("filters").setData([])
 			var oSmartFilterBar = this.getView().byId("idSmartFilterBar");
@@ -284,13 +374,13 @@ sap.ui.define([
 			oSmartFilterBar.getControlByKey("Regionpenalidades").setSelectedKeys([]);
 			oSmartFilterBar.getControlByKey("Desde").setDateValue(null);
 			oSmartFilterBar.getControlByKey("Hasta").setDateValue(null);
-			
+
 			this.getView().byId("idSmartTable").rebindTable();
 
 		},
-		
+
 		//------------------------------ Metodos Internos ------------------------------------------
-		_getFilters: function(){
+		_getFilters: function () {
 			//get custom filters
 			var aFilters = [];
 
@@ -298,9 +388,9 @@ sap.ui.define([
 
 			var aTipoequipo = oSmartFilterBar.getControlByKey("Tipoequipo").getSelectedKeys(),
 				aRegionpenalidades = oSmartFilterBar.getControlByKey("Regionpenalidades").getSelectedKeys(),
-				bRemuneracion= oSmartFilterBar.getControlByKey("Remuneracion").getSelected(),
+				bRemuneracion = oSmartFilterBar.getControlByKey("Remuneracion").getSelected(),
 				dFecha = oSmartFilterBar.getControlByKey("FechaCustom").getDateValue();
-			
+
 			//Tipo equipo
 			var aTipoequipoFilter = [];
 			for (var key of aTipoequipo) {
@@ -312,7 +402,7 @@ sap.ui.define([
 					and: false,
 				}));
 			}
-			
+
 			//Region penalidades
 			var aRegionpenalidadesFilter = [];
 			for (var key of aRegionpenalidades) {
@@ -324,21 +414,21 @@ sap.ui.define([
 					and: false,
 				}));
 			}
-			
+
 			//Empresa
 			var sEmpresa = this.getModel("viewModel").getProperty("/sociedad");
-			if(sEmpresa) aFilters.push(new Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
-			
-			if(dFecha) {
+			if (sEmpresa) aFilters.push(new Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
+
+			if (dFecha) {
 				aFilters.push(new Filter("Desde", sap.ui.model.FilterOperator.LE, dFecha))
 				aFilters.push(new Filter("Hasta", sap.ui.model.FilterOperator.GE, dFecha))
 			}
-			
-			if(bRemuneracion) aFilters.push(new Filter("Remuneracion", sap.ui.model.FilterOperator.EQ, "X"));
-			
+
+			if (bRemuneracion) aFilters.push(new Filter("Remuneracion", sap.ui.model.FilterOperator.EQ, "X"));
+
 			return aFilters;
 		},
-		
+
 		_loadSociety: function () {
 			this.getModel().read("/EmpresaUsuarioSet", {
 				success: function (data) {
@@ -346,7 +436,7 @@ sap.ui.define([
 					if (empresa === "999") {
 						this._initSociety();
 					} else {
-						this.getModel("viewModel").setProperty("/sociedad",empresa);
+						this.getModel("viewModel").setProperty("/sociedad", empresa);
 						this._afterSelectEmpresa();
 					}
 				}.bind(this),
@@ -355,8 +445,8 @@ sap.ui.define([
 				}.bind(this)
 			});
 		},
-		
-		_initSociety: function(){
+
+		_initSociety: function () {
 			Fragment.load({
 				name: "Transener.Operaciones.EquiposPenalidades.view.Fragments.SeleccionarEmpresa",
 				controller: this
@@ -370,27 +460,27 @@ sap.ui.define([
 				this._oDialogEmpresas.open();
 			}.bind(this));
 		},
-		
-		_afterSelectEmpresa: function(){
+
+		_afterSelectEmpresa: function () {
 			const oView = this.getView()
-			
+
 			var sEmpresa = this.getModel("viewModel").getProperty("/sociedad"),
 				oSmartFilterBar = this.getView().byId("idSmartFilterBar");
-			
-				//this.getView().byId("idSmartTable").rebindTable();
-			
+
+			//this.getView().byId("idSmartTable").rebindTable();
+
 			oView.byId("transformadoresSmartTable").rebindTable();
 			oView.byId("reactoresSmartTable").rebindTable();
 			oView.byId("lineasSmartTable").rebindTable();
 			oView.byId("conexionesSmartTable").rebindTable();
 			oView.byId("automatismosSmartTable").rebindTable();
-			
+
 			let aFilters = [];
-            
+
 			aFilters.push(new Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
-            
+
 			oSmartFilterBar.getControlByKey("Regionpenalidades").getBinding("items").filter(aFilters);
-            oSmartFilterBar.getControlByKey("Tipoequipo").getBinding("items").filter(aFilters);
+			oSmartFilterBar.getControlByKey("Tipoequipo").getBinding("items").filter(aFilters);
 		}
 	});
 });

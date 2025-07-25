@@ -11,7 +11,7 @@
 		direction="Column"
 		showRowCount="true"
 		tableType="ResponsiveTable"
-		header="{i18n>tb_title}"
+		header="{i18n>tb_titleConex}"
 		enableAutoBinding="true"
 		id="conexionesSmartTable"
 		showFullScreenButton="false"
