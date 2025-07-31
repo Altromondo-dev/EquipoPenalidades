@@ -2,15 +2,15 @@
 	xmlns:smartTable="sap.ui.comp.smarttable"
 	xmlns:table="sap.ui.table"
 	xmlns:core="sap.ui.core">
-	
+	>
 	<smartTable:SmartTable busyIndicatorDelay="0"
-		persistencyKey="SmartTableAnalytical_Explored"
+		persistencyKey="EquiposPenalidadLineas"
 		smartFilterId="idSmartFilterBar"
 		useTablePersonalisation="true"
 		entitySet="EquiposPenalidadesSet"
 		direction="Column"
 		showRowCount="true"
-		tableType="ResponsiveTable"
+		tableType="Table"
 		header="{i18n>tb_titleLineas}"
 		enableAutoBinding="true"
 		id="lineasSmartTable"
@@ -19,22 +19,10 @@
 		useVariantManagement="true"
 		showVariantManagement="true"
 		beforeExport="onBeforeExport"
-		requestAtLeastFields="Empresa,Codigoequipo,Desde,Descripcion,Ubicacion,PtoCon,Tipoequipo,Region,Circuito,Corredor,Zona,Nroserie,Fechainicioactividad,Fechafinactividad,Perteneciente,Tipoestacion,Potencia,Tension,Clasepenalizacion,Longitudlineas,Extremos,Coefreduc,Nroequipocammesa,Descequipocammesa,Hasta,Regulado,Fechafueraservicio,Horafueraservicio,Usuario,Fechahora,Maniobrable,Flagenvio,Registro,Lineapartida,Id,Flagpenalidades,Porcpenalidades,Flagperdidarem,Porcperdidarem,Penaliza,Extremoa,Extremob,Extremoaregion,Extremobregion,EmpresaInt,Nemo,Regionpenalidades,Remuneracion"
-		ignoreFromPersonalisation="Descequipocammesa,Circuito,Coefreduc,Corredor,Extremoa,Extremob,Extremos,Fechafinactividad,Fechainicioactividad,Fechafueraservicio,Fechahora,Horafueraservicio,Perteneciente,Flagenvio,Flagpenalidades,Flagperdidarem,Tipoestacion,Id,Nroserie,Penaliza,Porcpenalidades,Porcperdidarem,Region,Extremoaregion,Extremobregion,Registro,Maniobrable,Lineapartida,Ubicacion,Usuario,Zona">
-
+		requestAtLeastFields="Empresa,Codigoequipo,Desde,Descripcion,Ubicacion,PtoCon,Tipoequipo,Region,Circuito,Corredor,Zona,Nroserie,Fechainicioactividad,Fechafinactividad,Perteneciente,Tipoestacion,Potencia,Tension,Clasepenalizacion,Longitudlineas,Extremos,Coefreduc,Nroequipocammesa,Descequipocammesa,Hasta,Regulado,Fechafueraservicio,Horafueraservicio,Usuario,Fechahora,Maniobrable,Flagenvio,Registro,Lineapartida,Id,Flagpenalidades,Porcpenalidades,Flagperdidarem,Porcperdidarem,Penaliza,Extremoa,Extremob,Extremoaregion,Extremobregion,EmpresaInt,Nemo,Regionpenalidades,Remuneracion">
 	<table:Table class="customGridTable" rowActionCount="1" selectionMode="None" selectionBehavior="RowOnly" visibleRowCount="8" ariaLabelledBy="title" alternateRowColors="true"
 										visibleRowCountMode="Interactive">
 										<table:columns>
-											<!-- <table:Column width="4rem" filterProperty="Empresa" sortProperty="Empresa" hAlign="Center">
-											 <Label text="{i18n>tb_empresa}" wrapping="true" design="Bold" textAlign="Center"/>
-												<table:customData>
-													<core:CustomData key="p13nData"
-														value='\{"columnKey": "Empresa","columnIndex":"10", "isCurrency": false, "leadingProperty": "Empresa", "sortProperty": "Empresa", "filterProperty": "Empresa", "type": "string" }'/>
-												</table:customData> 
-												<table:template>
-													<ObjectIdentifier title="{Empresa}"/>
-												</table:template>
-											</table:Column> -->
 											<table:Column width="11rem" filterProperty="Nemo" sortProperty="Nemo">
 												<Label text="{i18n>tb_nemo}" wrapping="true" design="Bold"/>
 												<table:customData>
@@ -45,11 +33,32 @@
 													<ObjectAttribute text="{Nemo}"/>
 												</table:template>
 											</table:Column>
+											
+											<table:Column width="7rem" filterProperty="IdBde" sortProperty="IdBde">
+												<Label text="{i18n>tb_bde}" wrapping="true" design="Bold"/>
+												<table:customData>
+													<core:CustomData key="p13nData"
+														value='\{"columnKey": "IdBde","columnIndex":"20", "isCurrency": false, "leadingProperty": "IdBde", "sortProperty": "IdBde", "filterProperty": "IdBde", "type": "string" }'/>
+												</table:customData>
+												<table:template>
+													<ObjectIdentifier title="{IdBde}"/>
+												</table:template>
+											</table:Column>
+											<table:Column width="7rem" filterProperty="IdPagoTran" sortProperty="IdPagoTran">
+												<Label text="{i18n>tb_pagoTran}" wrapping="true" design="Bold"/>
+												<table:customData>
+													<core:CustomData key="p13nData"
+														value='\{"columnKey": "IdPagoTran","columnIndex":"30", "isCurrency": false, "leadingProperty": "IdPagoTran", "sortProperty": "IdPagoTran", "filterProperty": "IdPagoTran", "type": "string" }'/>
+												</table:customData>
+												<table:template>
+													<ObjectIdentifier title="{IdPagoTran}"/>
+												</table:template>
+											</table:Column>
 											<table:Column width="7rem" filterProperty="Codigoequipo" sortProperty="Codigoequipo">
 												<Label text="{i18n>tb_equipo}" wrapping="true" design="Bold"/>
 												<table:customData>
 													<core:CustomData key="p13nData"
-														value='\{"columnKey": "Codigoequipo","columnIndex":"20", "isCurrency": false, "leadingProperty": "Codigoequipo", "sortProperty": "Codigoequipo", "filterProperty": "Codigoequipo", "type": "string" }'/>
+														value='\{"columnKey": "Codigoequipo","columnIndex":"40", "isCurrency": false, "leadingProperty": "Codigoequipo", "sortProperty": "Codigoequipo", "filterProperty": "Codigoequipo", "type": "string" }'/>
 												</table:customData>
 												<table:template>
 													<ObjectIdentifier title="{Codigoequipo}"/>
@@ -59,17 +68,100 @@
 												<Label text="{i18n>tb_desc}" wrapping="true" design="Bold"/>
 												<table:customData>
 													<core:CustomData key="p13nData"
-														value='\{"columnKey": "Descripcion","columnIndex":"21", "isCurrency": false, "leadingProperty": "Descripcion", "sortProperty": "Descripcion", "filterProperty": "Descripcion", "type": "string" }'/>
+														value='\{"columnKey": "Descripcion","columnIndex":"50", "isCurrency": false, "leadingProperty": "Descripcion", "sortProperty": "Descripcion", "filterProperty": "Descripcion", "type": "string" }'/>
 												</table:customData>
 												<table:template>
 													<ObjectAttribute text="{Descripcion}"/>
+												</table:template>
+											</table:Column>
+											<!-- <table:Column width="8rem" filterProperty="Desde" sortProperty="Desde">
+												<Label text="{i18n>tb_kmN}" wrapping="true" design="Bold"/>
+												<table:customData>
+													<core:CustomData key="p13nData"
+														value='\{"columnKey": "KMLineasNorte","columnIndex":"60", "isCurrency": false, "leadingProperty": "KMLineasNorte", "sortProperty": "KMLineasNorte", "filterProperty": "KMLineasNorte", "type": "string" }'/>
+												</table:customData>
+												<table:template>
+													<ObjectAttribute text="{KMLineasNorte}"/>
+												</table:template>
+											</table:Column> -->
+											<!-- <table:Column width="8rem" filterProperty="Desde" sortProperty="Desde">
+												<Label text="{i18n>tb_kmCE}" wrapping="true" design="Bold"/>
+												<table:customData>
+													<core:CustomData key="p13nData"
+														value='\{"columnKey": "KMLineasCentroEste","columnIndex":"70", "isCurrency": false, "leadingProperty": "KMLineasCentroEste", "sortProperty": "KMLineasCentroEste", "filterProperty": "KMLineasCentroEste", "type": "numeric" }'/>
+												</table:customData>
+												<table:template>
+												<ObjectAttribute text="{KMLineasCentroEste}"/>
+												</table:template>
+											</table:Column> -->
+											<!-- <table:Column width="8rem" filterProperty="Desde" sortProperty="Desde">
+												<Label text="{i18n>tb_kmS}" wrapping="true" design="Bold"/>
+												<table:customData>
+													<core:CustomData key="p13nData"
+														value='\{"columnKey": "KMLineasSur","columnIndex":"80", "isCurrency": false, "leadingProperty": "KMLineasSur", "sortProperty": "KMLineasSur", "filterProperty": "KMLineasSur", "type": "numeric" }'/>
+												</table:customData>
+												<table:template>
+														<ObjectAttribute text="{KMLineasSur}"/>
+												</table:template>
+											</table:Column> -->
+											<table:Column width="6rem" filterProperty="Longitudlineas" sortProperty="Longitudlineas">
+												<Label text="{i18n>tb_longTotal}" wrapping="true" design="Bold"/>
+												<table:customData>
+													<core:CustomData key="p13nData"
+														value='\{"columnKey": "Longitudlineas","columnIndex":"90", "isCurrency": false, "leadingProperty": "Longitudlineas", "sortProperty": "Longitudlineas", "filterProperty": "Longitudlineas", "type": "numeric" }'/>
+												</table:customData>
+												<table:template>
+													<ObjectNumber
+														number="{path: 'Longitudlineas', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 0, maxFractionDigits: 2 } }"/>
+												</table:template>
+											</table:Column>
+											<table:Column width="6rem" filterProperty="Tension" sortProperty="Tension">
+												<Label text="{i18n>tb_tension}" wrapping="true" design="Bold"/>
+												<table:customData>
+													<core:CustomData key="p13nData"
+														value='\{"columnKey": "Tension","columnIndex":"100", "isCurrency": false, "leadingProperty": "Tension", "sortProperty": "Tension", "filterProperty": "Tension", "type": "string" }'/>
+												</table:customData>
+												<table:template>
+													<ObjectAttribute text="{Tension}"/>
+												</table:template>
+											</table:Column>
+												<table:Column width="3rem" filterProperty="Clasepenalizacion" sortProperty="Clasepenalizacion" hAlign="Center">
+												<Label text="{i18n>tb_clase_pen}" wrapping="true" design="Bold" textAlign="Center"/>
+												<table:customData>
+													<core:CustomData key="p13nData"
+														value='\{"columnKey": "Clasepenalizacion","columnIndex":"110", "isCurrency": false, "leadingProperty": "Clasepenalizacion", "sortProperty": "Clasepenalizacion", "filterProperty": "Clasepenalizacion", "type": "string" }'/>
+												</table:customData>
+												<table:template>
+													<ObjectAttribute text="{Clasepenalizacion}"/>
+												</table:template>
+											</table:Column>
+					
+												<table:Column width="6rem" filterProperty="Clasepenalizacion" sortProperty="Clasepenalizacion" hAlign="Center">
+												<Label text="{i18n>tb_elemento}" wrapping="true" design="Bold" textAlign="Center"/>
+												<table:customData>
+													<core:CustomData key="p13nData"
+														value='\{"columnKey": "Elemento","columnIndex":"120", "isCurrency": false, "leadingProperty": "Elemento", "sortProperty": "Elemento", "filterProperty": "Elemento", "type": "string" }'/>
+												</table:customData>
+												<table:template>
+													<ObjectAttribute text="{Elemento}"/>
+												</table:template>
+											</table:Column>
+											
+											<table:Column width="6rem" filterProperty="PtoCon" sortProperty="PtoCon" hAlign="Center">
+												<Label text="{i18n>tb_entCom}" wrapping="true" design="Bold" textAlign="Center"/>
+												<table:customData>
+													<core:CustomData key="p13nData"
+														value='\{"columnKey": "Fechainicioactividad","columnIndex":"130", "isCurrency": false, "leadingProperty": "PtoCon", "sortProperty": "PtoCon", "filterProperty": "PtoCon", "type": "string" }'/>
+												</table:customData>
+												<table:template>
+													<ObjectAttribute text="{path:'Fechainicioactividad', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy', UTC: true}}"/>
 												</table:template>
 											</table:Column>
 											<table:Column width="8rem" filterProperty="Desde" sortProperty="Desde">
 												<Label text="{i18n>tb_desde}" wrapping="true" design="Bold"/>
 												<table:customData>
 													<core:CustomData key="p13nData"
-														value='\{"columnKey": "Desde","columnIndex":"30", "isCurrency": false, "leadingProperty": "Desde", "sortProperty": "Desde", "filterProperty": "Desde", "type": "date" }'/>
+														value='\{"columnKey": "Desde","columnIndex":"140", "isCurrency": false, "leadingProperty": "Desde", "sortProperty": "Desde", "filterProperty": "Desde", "type": "date" }'/>
 												</table:customData>
 												<table:template>
 													<ObjectAttribute text="{path:'Desde', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy', UTC: true}}"/>
@@ -79,114 +171,108 @@
 												<Label text="{i18n>tb_hasta}" wrapping="true" design="Bold"/>
 												<table:customData>
 													<core:CustomData key="p13nData"
-														value='\{"columnKey": "Hasta","columnIndex":"40", "isCurrency": false, "leadingProperty": "Hasta", "sortProperty": "Hasta", "filterProperty": "Hasta", "type": "date" }'/>
+														value='\{"columnKey": "Hasta","columnIndex":"150", "isCurrency": false, "leadingProperty": "Hasta", "sortProperty": "Hasta", "filterProperty": "Hasta", "type": "date" }'/>
 												</table:customData>
 												<table:template>
 													<ObjectAttribute text="{path:'Hasta', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy', UTC: true}}"/>
 												</table:template>
 											</table:Column>
-											<table:Column width="6rem" filterProperty="PtoCon" sortProperty="PtoCon" hAlign="Center">
-												<Label text="{i18n>tb_pto_con}" wrapping="true" design="Bold" textAlign="Center"/>
+									
+										
+											<table:Column width="11rem" filterProperty="Regionpenalidades" sortProperty="Regionpenalidades">
+												<Label text="{i18n>tb_reg}" wrapping="true" design="Bold"/>
 												<table:customData>
 													<core:CustomData key="p13nData"
-														value='\{"columnKey": "PtoCon","columnIndex":"50", "isCurrency": false, "leadingProperty": "PtoCon", "sortProperty": "PtoCon", "filterProperty": "PtoCon", "type": "string" }'/>
+														value='\{"columnKey": "Regionpenalidades","columnIndex":"160", "isCurrency": false, "leadingProperty": "Regionpenalidades", "sortProperty": "Regionpenalidades", "filterProperty": "Regionpenalidades", "type": "string" }'/>
 												</table:customData>
 												<table:template>
-													<ObjectAttribute text="{PtoCon}"/>
+													<ObjectAttribute text="{Regionpenalidades}"/>
 												</table:template>
 											</table:Column>
-											<table:Column width="8rem" filterProperty="Tipoequipo" sortProperty="Tipoequipo" hAlign="Center">
-												<Label text="{i18n>tb_tipo}" wrapping="true" design="Bold" textAlign="Center"/>
-												<table:customData>
-													<core:CustomData key="p13nData"
-														value='\{"columnKey": "Tipoequipo","columnIndex":"60", "isCurrency": false, "leadingProperty": "Tipoequipo", "sortProperty": "Tipoequipo", "filterProperty": "Tipoequipo", "type": "string" }'/>
-												</table:customData>
-												<table:template>
-													<ObjectAttribute text="{Tipoequipo}"/>
-												</table:template>
-											</table:Column>
-											<table:Column width="6rem" filterProperty="Potencia" sortProperty="Potencia">
-												<Label text="{i18n>tb_potencia}" wrapping="true" design="Bold"/>
-												<table:customData>
-													<core:CustomData key="p13nData"
-														value='\{"columnKey": "Potencia","columnIndex":"70", "isCurrency": false, "leadingProperty": "Potencia", "sortProperty": "Potencia", "filterProperty": "Potencia", "type": "string" }'/>
-												</table:customData>
-												<table:template>
-													<ObjectNumber number="{path: 'Potencia', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 0, maxFractionDigits: 2 } }"/>
-												</table:template>
-											</table:Column>
-											<table:Column width="6rem" filterProperty="Tension" sortProperty="Tension">
-												<Label text="{i18n>tb_tension}" wrapping="true" design="Bold"/>
-												<table:customData>
-													<core:CustomData key="p13nData"
-														value='\{"columnKey": "Tension","columnIndex":"80", "isCurrency": false, "leadingProperty": "Tension", "sortProperty": "Tension", "filterProperty": "Tension", "type": "string" }'/>
-												</table:customData>
-												<table:template>
-													<ObjectAttribute text="{Tension}"/>
-												</table:template>
-											</table:Column>
-											<table:Column width="3rem" filterProperty="Clasepenalizacion" sortProperty="Clasepenalizacion" hAlign="Center">
-												<Label text="{i18n>tb_clase_pen}" wrapping="true" design="Bold" textAlign="Center"/>
-												<table:customData>
-													<core:CustomData key="p13nData"
-														value='\{"columnKey": "Clasepenalizacion","columnIndex":"90", "isCurrency": false, "leadingProperty": "Clasepenalizacion", "sortProperty": "Clasepenalizacion", "filterProperty": "Clasepenalizacion", "type": "string" }'/>
-												</table:customData>
-												<table:template>
-													<ObjectAttribute text="{Clasepenalizacion}"/>
-												</table:template>
-											</table:Column>
-											<table:Column width="6rem" filterProperty="Longitudlineas" sortProperty="Longitudlineas">
-												<Label text="{i18n>tb_long}" wrapping="true" design="Bold"/>
-												<table:customData>
-													<core:CustomData key="p13nData"
-														value='\{"columnKey": "Longitudlineas","columnIndex":"100", "isCurrency": false, "leadingProperty": "Longitudlineas", "sortProperty": "Longitudlineas", "filterProperty": "Longitudlineas", "type": "numeric" }'/>
-												</table:customData>
-												<table:template>
-													<ObjectNumber
-														number="{path: 'Longitudlineas', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 0, maxFractionDigits: 2 } }"/>
-												</table:template>
-											</table:Column>
+									
 											<table:Column width="7rem" filterProperty="Nroequipocammesa" sortProperty="Nroequipocammesa">
 												<Label text="{i18n>tb_equip_cam}" wrapping="true" design="Bold"/>
 												<table:customData>
 													<core:CustomData key="p13nData"
-														value='\{"columnKey": "Nroequipocammesa","columnIndex":"110", "isCurrency": false, "leadingProperty": "Nroequipocammesa", "sortProperty": "Nroequipocammesa", "filterProperty": "Nroequipocammesa", "type": "string" }'/>
+														value='\{"columnKey": "Nroequipocammesa","columnIndex":"170", "isCurrency": false, "leadingProperty": "Nroequipocammesa", "sortProperty": "Nroequipocammesa", "filterProperty": "Nroequipocammesa", "type": "string" }'/>
 												</table:customData>
 												<table:template>
 													<ObjectIdentifier title="{Nroequipocammesa}"/>
 												</table:template>
 											</table:Column>
 															<table:Column width="8.5rem" filterProperty="Remuneracion" sortProperty="Remuneracion" hAlign="Center">
-												<Label text="{i18n>tb_remuneracion}" wrapping="true" design="Bold" textAlign="Center"/>
+												<Label text="{i18n>tb_remunera}" wrapping="true" design="Bold" textAlign="Center"/>
 												<table:customData>
 													<core:CustomData key="p13nData"
-														value='\{"columnKey": "Remuneracion","columnIndex":"120", "isCurrency": false, "leadingProperty": "Remuneracion", "sortProperty": "Remuneracion", "filterProperty": "Remuneracion", "type": "string" }'/>
+														value='\{"columnKey": "Remuneracion","columnIndex":"180", "isCurrency": false, "leadingProperty": "Remuneracion", "sortProperty": "Remuneracion", "filterProperty": "Remuneracion", "type": "string" }'/>
 												</table:customData>
 												<table:template>
 													<core:Icon size="1.3rem" src="{ path: 'Remuneracion', formatter: '.formatter.iconReg' }"
 														color="{ path: 'Remuneracion', formatter: '.formatter.colorReg' }"/>
 												</table:template>
 											</table:Column>
-											<table:Column width="5rem" filterProperty="EmpresaInt" sortProperty="EmpresaInt" hAlign="Center">
-												<Label text="{i18n>tb_emp_int}" wrapping="true" design="Bold" textAlign="Center"/>
+											<table:Column width="5rem" filterProperty="Penaliza" sortProperty="Penaliza" hAlign="Center">
+												<Label text="{i18n>tb_penaliza}" wrapping="true" design="Bold" textAlign="Center"/>
 												<table:customData>
 													<core:CustomData key="p13nData"
-														value='\{"columnKey": "EmpresaInt","columnIndex":"130", "isCurrency": false, "leadingProperty": "EmpresaInt", "sortProperty": "EmpresaInt", "filterProperty": "EmpresaInt", "type": "string" }'/>
+														value='\{"columnKey": "Penaliza","columnIndex":"190", "isCurrency": false, "leadingProperty": "Penaliza", "sortProperty": "Penaliza", "filterProperty": "Penaliza", "type": "string" }'/>
 												</table:customData>
 												<table:template>
-													<ObjectAttribute text="{EmpresaInt}"/>
+													<core:Icon size="1.3rem" src="{ path: 'Penaliza', formatter: '.formatter.iconReg' }"
+														color="{ path: 'Penaliza', formatter: '.formatter.colorReg' }"/>
 												</table:template>
 											</table:Column>
 											<table:Column width="11rem" filterProperty="Regionpenalidades" sortProperty="Regionpenalidades">
-												<Label text="{i18n>tb_reg}" wrapping="true" design="Bold"/>
+												<Label text="{i18n>tb_Cebe}" wrapping="true" design="Bold"/>
 												<table:customData>
 													<core:CustomData key="p13nData"
-														value='\{"columnKey": "Regionpenalidades","columnIndex":"150", "isCurrency": false, "leadingProperty": "Regionpenalidades", "sortProperty": "Regionpenalidades", "filterProperty": "Regionpenalidades", "type": "string" }'/>
+														value='\{"columnKey": "Regionpenalidades","columnIndex":"230", "isCurrency": false, "leadingProperty": "Regionpenalidades", "sortProperty": "Regionpenalidades", "filterProperty": "Regionpenalidades", "type": "string" }'/>
 												</table:customData>
 												<table:template>
-													<ObjectAttribute text="{Regionpenalidades}"/>
+													<ObjectAttribute text="{Cebe}"/>
 												</table:template>
 											</table:Column>
+												<table:Column width="11rem" filterProperty="Regionpenalidades" sortProperty="Regionpenalidades">
+												<Label text="{i18n>tb_Ceco}" wrapping="true" design="Bold"/>
+												<table:customData>
+													<core:CustomData key="p13nData"
+														value='\{"columnKey": "Regionpenalidades","columnIndex":"230", "isCurrency": false, "leadingProperty": "Regionpenalidades", "sortProperty": "Regionpenalidades", "filterProperty": "Regionpenalidades", "type": "string" }'/>
+												</table:customData>
+												<table:template>
+													<ObjectAttribute text="{Kostl}"/>
+												</table:template>
+											</table:Column>
+												<table:Column width="11rem" filterProperty="Coefreduc" sortProperty="Coefreduc">
+												<Label text="{i18n>tb_CoefRem}" wrapping="true" design="Bold"/>
+												<table:customData>
+													<core:CustomData key="p13nData"
+														value='\{"columnKey": "Coefreduc","columnIndex":"230", "isCurrency": false, "leadingProperty": "Regionpenalidades", "sortProperty": "Regionpenalidades", "filterProperty": "Regionpenalidades", "type": "string" }'/>
+												</table:customData>
+												<table:template>
+													<ObjectAttribute text="{Coefreduc}"/>
+												</table:template>
+											</table:Column>
+													<table:Column width="11rem" filterProperty="Coefreduc" sortProperty="Coefreduc">
+												<Label text="{i18n>tb_Coef}" wrapping="true" design="Bold"/>
+												<table:customData>
+													<core:CustomData key="p13nData"
+														value='\{"columnKey": "Coefreduc","columnIndex":"230", "isCurrency": false, "leadingProperty": "Regionpenalidades", "sortProperty": "Regionpenalidades", "filterProperty": "Regionpenalidades", "type": "string" }'/>
+												</table:customData>
+												<table:template>
+													<ObjectAttribute text="{Coefreduc}"/>
+												</table:template>
+											</table:Column>
+													<table:Column width="11rem" filterProperty="Coefreduc" sortProperty="Coefreduc">
+												<Label text="{i18n>tb_SupHasta}" wrapping="true" design="Bold"/>
+												<table:customData>
+													<core:CustomData key="p13nData"
+														value='\{"columnKey": "Coefreduc","columnIndex":"230", "isCurrency": false, "leadingProperty": "Regionpenalidades", "sortProperty": "Regionpenalidades", "filterProperty": "Regionpenalidades", "type": "string" }'/>
+												</table:customData>
+												<table:template>
+												<ObjectAttribute text="{path:'Hasta', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy', UTC: true}}"/>
+												</table:template>
+											</table:Column>
+											
 										</table:columns>
 										<table:rowActionTemplate>
 											<table:RowAction>

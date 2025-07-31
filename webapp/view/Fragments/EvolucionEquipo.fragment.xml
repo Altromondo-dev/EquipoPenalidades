@@ -9,25 +9,38 @@
             <!-- columnas -->
             <columns>
                 <Column>
-                    <Text text="Fecha" />
+                    <Text text="Codigo" />
                 </Column>
                 <Column>
                     <Text text="Descripción" />
                 </Column>
+                 <Column>
+                    <Text text="Fecha de E/S Comercial" />
+                </Column>
+                <Column>
+                    <Text text="Fecha desde" />
+                </Column>
+                  <Column>
+                    <Text text="Fecha hasta" />
+                </Column>
                <Column>
-    <Text text="Acción" />
+    <Text text="" />
 </Column>
             </columns>
             <items>
                 <ColumnListItem>
                     <cells>
-                        <Text text="{historicoEquipoModel>Fecha}" />
-                        <Text text="{historicoEquipoModel>Descripcion}" />
+                        <Text text="{historicoEquipoModel>CODIGOEQUIPO}" />
+                        <Text text="{historicoEquipoModel>DESCRIPCION}" />
+                        
+                       <Text text="{ path: 'historicoEquipoModel>FECHAINICIOACTIVIDAD', formatter: '.formatter.formatDateFromYYYYMMDD' }" />
+                           <Text text="{ path: 'historicoEquipoModel>DESDE', formatter: '.formatter.formatDateFromYYYYMMDD' }" />
+                              <Text text="{ path: 'historicoEquipoModel>HASTA', formatter: '.formatter.formatDateFromYYYYMMDD' }" />
                         <!-- más celdas -->
          <Button icon="sap-icon://search"
                     tooltip="Ver detalles"
                     press=".onVerDetalleHistorico"
-                    type="Transparent"/>
+                    type="Emphasized"/>
                     </cells>
                 </ColumnListItem>
             </items>

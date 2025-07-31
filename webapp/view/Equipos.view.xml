@@ -85,6 +85,10 @@
 									<IconTabFilter text="Automatismos" design="Horizontal" icon="sap-icon://developer-settings" key="Automatismos">
 										<core:Fragment fragmentName="Transener.Operaciones.EquiposPenalidades.view.Fragments.AutomatismosTable" type="XML"/>
 									</IconTabFilter>
+									<!-- <IconTabFilter text="Linea" design="Horizontal" icon="sap-icon://developer-settings" key="Line">
+										<Button text="Lineas" press="loadLineas"/>
+										
+									</IconTabFilter> -->
 								</items>
 							</IconTabBar>
 

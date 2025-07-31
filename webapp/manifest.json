@@ -79,7 +79,9 @@
       "libs": {
         "sap.m": {},
         "sap.ui.core": {},
-        "sap.ui.layout": {}
+        "sap.ui.layout": {},
+        "sap.ui.comp": {},
+        "sap.ui.table": {}
       }
     },
     "contentDensities": {
@@ -93,7 +95,7 @@
           "bundleName": "Transener.Operaciones.EquiposPenalidades.i18n.i18n"
         }
       },
-      "": {
+      "operaciones": {
         "type": "sap.ui.model.odata.v2.ODataModel",
         "settings": {
           "defaultOperationMode": "Server",
@@ -103,7 +105,7 @@
         "dataSource": "Z_SCP_OPERACIONES_SRV",
         "preload": true
       },
-      "penalidades": {
+      "": {
         "type": "sap.ui.model.odata.v2.ODataModel",
         "settings": {
           "defaultOperationMode": "Server",

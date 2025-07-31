@@ -1,12 +1,13 @@
 sap.ui.define([
 	"./BaseController",
-	"../model/formatter",
+	"Transener/Operaciones/EquiposPenalidades/model/formatter",
 	"sap/ui/model/Filter",
 	"sap/ui/model/FilterOperator",
 	"sap/ui/model/json/JSONModel",
 	"sap/ui/core/Fragment",
-	"sap/m/MessageBox"
-], function (BaseController, formatter, Filter, FilterOperator, JSONModel, Fragment, MessageBox) {
+	"sap/m/MessageBox",
+	"Transener/Operaciones/EquiposPenalidades/utils/ModelHelper"
+], function (BaseController, formatter, Filter, FilterOperator, JSONModel, Fragment, MessageBox,ModelHelper) {
 	"use strict";
 
 	return BaseController.extend("Transener.Operaciones.EquiposPenalidades.controller.Equipos", {
@@ -30,7 +31,6 @@ sap.ui.define([
 			// 		oButton.setIcon("sap-icon://filter");
 			// 		}
 			// });
-
 		},
 
 		onAfterRendering: function () {
@@ -116,26 +116,32 @@ sap.ui.define([
 
 		onBeforeRebindLineas: function (oEvent) {
 			const oBindingParams = oEvent.getParameter("bindingParams");
-
-			// Creamos el array de filtros
+		
 			const aFilters = [];
-
-			// Filtro fijo por Tipo
-			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L1"));
-			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L2"));
-			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L3"));
-			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L4"));
-			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L5"));
-
+		
+			// Filtro OR por Tipoequipo
+			const aTipoEquipoFilters = [
+				new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L1"),
+				new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L2"),
+				new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L3"),
+				new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L4"),
+				new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L5")
+			];
+			aFilters.push(new sap.ui.model.Filter({
+				filters: aTipoEquipoFilters,
+				and: false // OR entre ellos
+			}));
+		
 			// Filtro por Empresa desde el modelo
 			const sEmpresa = this.getView().getModel("viewModel").getProperty("/sociedad");
 			if (sEmpresa) {
 				aFilters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
 			}
-
-			// Asignamos los filtros al binding
+		
 			oBindingParams.filters = aFilters;
-		}, onBeforeRebindConexiones: function (oEvent) {
+		}
+		,
+		 onBeforeRebindConexiones: function (oEvent) {
 			const oBindingParams = oEvent.getParameter("bindingParams");
 
 			// Creamos el array de filtros
@@ -149,14 +155,15 @@ sap.ui.define([
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "P5"));
 
 			// Filtro por Empresa desde el modelo
-			const sEmpresa = this.getView().getModel("viewModel").getProperty("/sociedad");
+			const sEmpresa = this.getView().getModel("viewModel").getProperty("/sociedad") ;
 			if (sEmpresa) {
 				aFilters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
 			}
 
 			// Asignamos los filtros al binding
 			oBindingParams.filters = aFilters;
-		}, onBeforeRebindAutomatismos: function (oEvent) {
+		},
+		 onBeforeRebindAutomatismos: function (oEvent) {
 			const oBindingParams = oEvent.getParameter("bindingParams");
 
 			// Creamos el array de filtros
@@ -168,6 +175,7 @@ sap.ui.define([
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L3"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L4"));
 			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L5"));
+		
 
 			// Filtro por Empresa desde el modelo
 			const sEmpresa = this.getView().getModel("viewModel").getProperty("/sociedad");
@@ -175,7 +183,7 @@ sap.ui.define([
 				aFilters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
 			}
 
-			// Asignamos los filtros al binding
+			// Asignamos los filtros al binding 
 			oBindingParams.filters = aFilters;
 		},
 
@@ -266,48 +274,27 @@ sap.ui.define([
 
 			console.log("Código de equipo:", sCodigoEquipo);
 
-			const oModel = this.getView().getModel("penalidades");
+			const oModel = this.getView().getModel();
 			oModel.setUseBatch(false);
-
+			
+		
 			const oFilter = new sap.ui.model.Filter("CODIGOEQUIPO", sap.ui.model.FilterOperator.EQ, sCodigoEquipo);
 
 			oModel.read("/HistoricoEquipoSet", {
 				filters: [oFilter],
 				success: (oData) => {
 					if (oData.results && oData.results.length > 0) {
-						const oJSONModel = new sap.ui.model.json.JSONModel(oData.results);
-						this.getView().setModel(oJSONModel, "historicoEquipoModel");
 
-						// Abrir el diálogo solo si hay datos
+						ModelHelper.getModel(this.getView(),"historicoEquipoModel").setData(oData.results)
+						
 						if (!this._oHistoricoDialog) {
 							this._oHistoricoDialog = sap.ui.xmlfragment("Transener.Operaciones.EquiposPenalidades.view.Fragments.EvolucionEquipo", this);
 							this.getView().addDependent(this._oHistoricoDialog);
 						}
 						this._oHistoricoDialog.open();
-					} else {
-						const oData = {
-							results: [
-								{
-									Fecha: "2024-07-01",
-									Descripcion: "Mantenimiento preventivo",
-									Detalle: "Se realizó cambio de filtro y revisión general.",
-									Id: "1"
-								},
-								{
-									Fecha: "2024-06-15",
-									Descripcion: "Falla detectada",
-									Detalle: "Se encontró una fuga en la válvula principal.",
-									Id: "2"
-								}
-							]
-						};
-					
-						const oJSONModel = new sap.ui.model.json.JSONModel(oData.results);
-						this.getView().setModel(oJSONModel, "historicoEquipoModel");
-
-						this._oHistoricoDialog = sap.ui.xmlfragment("Transener.Operaciones.EquiposPenalidades.view.Fragments.EvolucionEquipo", this);
-						this.getView().addDependent(this._oHistoricoDialog);
-						this._oHistoricoDialog.open();
+					} 
+					else {
+						sap.m.MessageBox.information("No hay datos de evolución para el equipo seleccionado.");
 					}
 				},
 				error: (oError) => {
@@ -320,16 +307,16 @@ sap.ui.define([
 
 		, onCloseHistoricoDialog: function () {
 			this._oHistoricoDialog.close();
-		}, onVerDetalleHistorico: function (oEvent) {
+		},
+		onVerDetalleHistorico: function (oEvent) {
 			const oItem = oEvent.getSource().getParent(); // ColumnListItem
 			const oContext = oItem.getBindingContext("historicoEquipoModel");
 			const oData = oContext.getObject();
-
-			// Guardar los datos en un modelo para el detalle
-			const oDetailModel = new sap.ui.model.json.JSONModel(oData);
-			this.getView().setModel(oDetailModel, "detalleHistoricoModel");
-
-			// Abrir el dialogo de detalles (asegurate de cargarlo si no está)
+		
+			
+			const oDetailModel = ModelHelper.getModel(this.getView(),"detalleHistoricoModel").setData(oData)
+		
+		
 			if (!this._oDetalleHistoricoDialog) {
 				sap.ui.core.Fragment.load({
 					name: "Transener.Operaciones.EquiposPenalidades.view.Fragments.EvolucionDetalle",
@@ -338,13 +325,19 @@ sap.ui.define([
 				}).then((oDialog) => {
 					this._oDetalleHistoricoDialog = oDialog;
 					this.getView().addDependent(oDialog);
+		
+					
+					oDialog.setModel(oDetailModel, "detalleHistoricoModel");
+		
 					oDialog.open();
 				});
 			} else {
+			
+				this._oDetalleHistoricoDialog.setModel(oDetailModel, "detalleHistoricoModel");
 				this._oDetalleHistoricoDialog.open();
 			}
-		}
-		,
+		},
+		
 
 
 		onOcultarDetalle: function () {
@@ -428,9 +421,36 @@ sap.ui.define([
 
 			return aFilters;
 		},
+		loadLineas: function () {
+			const aFilters = [];
+
+			// Filtro fijo por Tipo
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L1"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L2"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L3"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L4"));
+			aFilters.push(new sap.ui.model.Filter("Tipoequipo", sap.ui.model.FilterOperator.EQ, "L5"));
+			
+
+			// Filtro por Empresa desde el modelo
+			const sEmpresa = this.getView().getModel("viewModel").getProperty("/sociedad");
+			if (sEmpresa) {
+				aFilters.push(new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa));
+			}
+			this.getModel().read("/EquiposPenalidadesSet", {
+				filters:aFilters,
+				success: function (data) {
+					console.log(data)
+					ModelHelper.getModel(this.getView(),"lineasModel").setData(data.results)
+				}.bind(this),
+				error: function (err) {
+					MessageToast.show("Error:" + err);
+				}.bind(this)
+			});
+		},
 
 		_loadSociety: function () {
-			this.getModel().read("/EmpresaUsuarioSet", {
+			this.getModel("operaciones").read("/EmpresaUsuarioSet", {
 				success: function (data) {
 					var empresa = data.results[0].Empresa;
 					if (empresa === "999") {
@@ -481,6 +501,8 @@ sap.ui.define([
 
 			oSmartFilterBar.getControlByKey("Regionpenalidades").getBinding("items").filter(aFilters);
 			oSmartFilterBar.getControlByKey("Tipoequipo").getBinding("items").filter(aFilters);
-		}
+		},
+		
+		
 	});
 });
