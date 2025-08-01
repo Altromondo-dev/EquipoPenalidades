@@ -85,10 +85,10 @@
 									<IconTabFilter text="Automatismos" design="Horizontal" icon="sap-icon://developer-settings" key="Automatismos">
 										<core:Fragment fragmentName="Transener.Operaciones.EquiposPenalidades.view.Fragments.AutomatismosTable" type="XML"/>
 									</IconTabFilter>
-									<!-- <IconTabFilter text="Linea" design="Horizontal" icon="sap-icon://developer-settings" key="Line">
+									<IconTabFilter text="Linea" design="Horizontal" icon="sap-icon://developer-settings" key="Line">
 										<Button text="Lineas" press="loadLineas"/>
 										
-									</IconTabFilter> -->
+									</IconTabFilter>
 								</items>
 							</IconTabBar>
 
@@ -153,6 +153,16 @@
 						</VBox>
 					</l:Splitter>
 				</content>
+				 <footer>
+      <Toolbar>
+        <content>
+       
+          <ToolbarSpacer />
+          <Text text="V{appCurrentInfo>/version}" />
+
+        </content>
+      </Toolbar>
+    </footer>
 			</Page>
 		</pages>
 	</App>

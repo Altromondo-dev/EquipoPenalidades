@@ -19,20 +19,33 @@ sap.ui.define([
 				sizeDetail: "0%",
 				sociedad: ""
 			}), "viewModel");
-
-			var oFilter = this.getView().byId("idSmartFilterBar"),
-				that = this;
-
-			// oFilter.addEventDelegate({
-			// 	"onAfterRendering": function(oEvent) {
-			// 		var oResourceBundle = that.getOwnerComponent().getModel("i18n").getResourceBundle();
-			// 		var oButton = oEvent.srcControl._oSearchButton;
-			// 		oButton.setText(oResourceBundle.getText("goButton"));
-			// 		oButton.setIcon("sap-icon://filter");
-			// 		}
-			// });
+this.getVersion()
+		
 		},
+		getVersion: function () {
+			const oComponent = this.getOwnerComponent();
 
+
+
+			let jsonModel = sap.ui.getCore().getModel("appCurrentInfo");
+
+			if (!jsonModel) {
+				jsonModel = new sap.ui.model.json.JSONModel();
+				jsonModel.setSizeLimit(9999);
+
+				const sVersion = oComponent.getManifestEntry("/sap.app/applicationVersion/version");
+
+				jsonModel.setData({
+
+					version: sVersion
+				});
+
+				sap.ui.getCore().setModel(jsonModel, "appCurrentInfo");
+				this.getView().setModel(jsonModel, "appCurrentInfo")
+			}
+
+
+		},
 		onAfterRendering: function () {
 			this._loadSociety();
 		},
