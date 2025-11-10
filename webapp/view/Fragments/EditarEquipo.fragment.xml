@@ -3,7 +3,7 @@
 	xmlns:form="sap.ui.layout.form"
 	xmlns:core="sap.ui.core"
 	xmlns:u="sap.uxap">
-	<Dialog contentWidth="90%" title="{i18n>ed_title}" busyIndicatorDelay="0">
+	<Dialog contentWidth="90%"  title="{= ${editModel>/_headerTitle} || ${i18n>ed_title} }" busyIndicatorDelay="0">
 		<content>
 			<u:ObjectPageLayout id="ObjectPageLayout" enableLazyLoading="true" useIconTabBar="true" toggleHeaderOnTitleClick="false" headerContentPinnable="false">
 				<u:headerTitle>
@@ -37,7 +37,10 @@
 
 							<VBox class="sapUiMediumMarginEnd" justifyContent="End">
 
-								<Button visible="{evoModel>/enabled}" text="{= ${evoModel>/enabled} ? 'Evolución del Equipo' : 'No posee historial' }" type="Emphasized" press="onEvolucionEquipo" />
+								<Button 
+        text="{= ${evoModel>/enabled} ? 'Evolución del Equipo' : 'No posee historial' }"
+        type="Emphasized" press="onEvolucionEquipo" />
+
 								<ObjectAttribute visible="{evoModel>/enabled}" class="sapUiTinyMarginBottom" title="{i18n>ed_ult_modif}"   text="{path: 'editModel>/FechaMod', formatter: '.formatter.formatDateDDMMYYYY'}" />
 							</VBox>
 						</HBox>
@@ -49,7 +52,8 @@
 							<u:ObjectPageSubSection>
 								<HBox width="100%" wrap="Wrap">
 									<VBox width="{= !${device>/system/phone} ? '50%' : 'auto' }">
-										<form:Form editable="false" class="sapUiSmallMargin">
+									<form:Form editable="{= !${editModel>/readOnly} }" class="sapUiSmallMargin">
+
 											<form:formContainers>
 												<form:FormContainer>
 													<form:formElements>
@@ -289,9 +293,11 @@
 				</u:sections>
 			</u:ObjectPageLayout>
 		</content>
-		<buttons>
-			<Button icon="sap-icon://decline" text="{i18n>ed_cancel}" press="onCancelarEditar"/>
-			<Button icon="sap-icon://accept" type="Emphasized" text="{i18n>ed_guardar}" press="onGuardarEquipo"/>
-		</buttons>
+	  <buttons>
+    <Button icon="sap-icon://decline" text="{i18n>ed_cancel}" press="onCancelarEditar"/>
+    <Button icon="sap-icon://accept" type="Emphasized" text="{i18n>ed_guardar}"
+            visible="{= !${editModel>/readOnly} }"
+            press="onGuardarEquipo"/>
+  </buttons>
 	</Dialog>
 </core:FragmentDefinition>

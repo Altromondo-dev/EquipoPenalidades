@@ -282,71 +282,97 @@ sap.ui.define([
 
 			// ===== devolver =====
 			oBindingParams.filters = aFinalFilters;
-		},
+		}, 
+		// EDITAR (usa el objeto del table context tal cual)
+onEditarEquipo: async function (oEvent) {
+  const oData = oEvent.getSource().getBindingContext().getObject();
+
+  try {
+    const Historico = await this.onEvolucionEquipo(oData.Codigoequipo);
+    ModelHelper.getModel(this.getView(), "evoModel").setProperty("/enabled", !!(Historico && Historico.length));
+  } catch (e) {
+    console.error("Error al obtener el histórico:", e);
+    ModelHelper.getModel(this.getView(), "evoModel").setProperty("/enabled", false);
+  }
+
+  this.openEquipoDialog({ data: oData, readOnly: false });
+},
+
+// VER DETALLE (toma del historico y mapea a editModel)
+onVerDetalleHistorico: function (oEvent) {
+  const oItem = oEvent.getSource().getParent();
+  const oCtx  = oItem.getBindingContext("historicoEquipoModel");
+  const hData = oCtx.getObject();
+
+  const editShape = this.mapHistoricoToEdit(hData);  // <- aquí se resuelve EMPRESA_INT → EmpresaInt y el resto
+  this.openEquipoDialog({ data: editShape, readOnly: true });
+},
 
 
 
 
-		onEditarEquipo: async function (oEvent) {
-			var oData = oEvent.getSource().getBindingContext().getObject(),
-				oView = this.getView();
 
-			try {
-				const Historico = await this.onEvolucionEquipo(oData.Codigoequipo);
-				ModelHelper.getModel(this.getView(), "evoModel")
-					.setProperty("/enabled", !!(Historico && Historico.length));
-			} catch (error) {
-				console.error("Error al obtener el histórico:", error);
-				ModelHelper.getModel(this.getView(), "evoModel").setProperty("/enabled", false);
-			}
 
-			// Flags a boolean
-			oData.Remuneracion = oData.Remuneracion === "X";
-			oData.Penaliza = oData.Penaliza === "X";
-			oData.Flagperdidarem = oData.Flagperdidarem === "X";
+		// onEditarEquipo: async function (oEvent) {
+		// 	var oData = oEvent.getSource().getBindingContext().getObject(),
+		// 		oView = this.getView();
 
-			// ---- NUEVO: normalizar Regionpenalidades a selectedKeys ----
-			const toSelectedKeys = (v) => {
-				if (Array.isArray(v)) return v.map(String).map(s => s.toUpperCase().trim()).filter(Boolean);
-				if (v == null) return [];
-				// Reemplaza separadores comunes por espacios y corta por espacios
-				return String(v)
-					.toUpperCase()
-					.replace(/[;,|]/g, " ")
-					.split(/\s+/)
-					.map(s => s.trim())
-					.filter(Boolean);
-			};
-			// Ej: "M S" -> ["M","S"]
-			oData.RegionpenalidadesKeys = toSelectedKeys(oData.Regionpenalidades);
+		// 	try {
+		// 		const Historico = await this.onEvolucionEquipo(oData.Codigoequipo);
+		// 		ModelHelper.getModel(this.getView(), "evoModel")
+		// 			.setProperty("/enabled", !!(Historico && Historico.length));
+		// 	} catch (error) {
+		// 		console.error("Error al obtener el histórico:", error);
+		// 		ModelHelper.getModel(this.getView(), "evoModel").setProperty("/enabled", false);
+		// 	}
 
-			Fragment.load({
-				name: "Transener.Operaciones.EquiposPenalidades.view.Fragments.EditarEquipo",
-				id: oView.getId(),
-				controller: this
-			}).then(function (oPopup) {
-				this._oDialogEdit = oPopup;
-				this.getView().addDependent(oPopup);
+		// 	// Flags a boolean
+		// 	oData.Remuneracion = oData.Remuneracion === "X";
+		// 	oData.Penaliza = oData.Penaliza === "X";
+		// 	oData.Flagperdidarem = oData.Flagperdidarem === "X";
 
-				this._oDialogEdit.attachAfterClose(function (oEvent) {
-					oEvent.getSource().destroy();
-				});
+		// 	// ---- NUEVO: normalizar Regionpenalidades a selectedKeys ----
+		// 	const toSelectedKeys = (v) => {
+		// 		if (Array.isArray(v)) return v.map(String).map(s => s.toUpperCase().trim()).filter(Boolean);
+		// 		if (v == null) return [];
+		// 		// Reemplaza separadores comunes por espacios y corta por espacios
+		// 		return String(v)
+		// 			.toUpperCase()
+		// 			.replace(/[;,|]/g, " ")
+		// 			.split(/\s+/)
+		// 			.map(s => s.trim())
+		// 			.filter(Boolean);
+		// 	};
+		// 	// Ej: "M S" -> ["M","S"]
+		// 	oData.RegionpenalidadesKeys = toSelectedKeys(oData.Regionpenalidades);
 
-				this._oDialogEdit.attachAfterOpen(function () {
-					this._oDialogEdit.setModel(new JSONModel(oData), "editModel");
+		// 	Fragment.load({
+		// 		name: "Transener.Operaciones.EquiposPenalidades.view.Fragments.EditarEquipo",
+		// 		id: oView.getId(),
+		// 		controller: this
+		// 	}).then(function (oPopup) {
+		// 		this._oDialogEdit = oPopup;
+		// 		this.getView().addDependent(oPopup);
 
-					// Filtros por empresa
-					var sEmpresa = this.getModel("viewModel").getProperty("/sociedad");
-					let aFilters = [new Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa)];
-					this.getView().byId("selectPenalidades").getBinding("items").filter(aFilters);
-					this.getView().byId("selectTension").getBinding("items").filter(aFilters);
-					this.getView().byId("selectNemo").getBinding("items").filter(aFilters);
+		// 		this._oDialogEdit.attachAfterClose(function (oEvent) {
+		// 			oEvent.getSource().destroy();
+		// 		});
 
-				}.bind(this));
+		// 		this._oDialogEdit.attachAfterOpen(function () {
+		// 			this._oDialogEdit.setModel(new JSONModel(oData), "editModel");
 
-				this._oDialogEdit.open();
-			}.bind(this));
-		},
+		// 			// Filtros por empresa
+		// 			var sEmpresa = this.getModel("viewModel").getProperty("/sociedad");
+		// 			let aFilters = [new Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa)];
+		// 			this.getView().byId("selectPenalidades").getBinding("items").filter(aFilters);
+		// 			this.getView().byId("selectTension").getBinding("items").filter(aFilters);
+		// 			this.getView().byId("selectNemo").getBinding("items").filter(aFilters);
+
+		// 		}.bind(this));
+
+		// 		this._oDialogEdit.open();
+		// 	}.bind(this));
+		// },
 
 
 		onCancelarEditar: function () {
@@ -711,37 +737,37 @@ sap.ui.define([
 					}
 				});
 			});
-		}
-		,
-		onVerDetalleHistorico: function (oEvent) {
-			const oItem = oEvent.getSource().getParent();
-			const oContext = oItem.getBindingContext("historicoEquipoModel");
-			const oData = oContext.getObject();
+		}, 
+		
+		// onVerDetalleHistorico: function (oEvent) {
+		// 	const oItem = oEvent.getSource().getParent();
+		// 	const oContext = oItem.getBindingContext("historicoEquipoModel");
+		// 	const oData = oContext.getObject();
 
 
-			const oDetailModel = ModelHelper.getModel(this.getView(), "detalleHistoricoModel").setData(oData)
+		// 	const oDetailModel = ModelHelper.getModel(this.getView(), "detalleHistoricoModel").setData(oData)
 
 
-			if (!this._oDetalleHistoricoDialog) {
-				sap.ui.core.Fragment.load({
-					name: "Transener.Operaciones.EquiposPenalidades.view.Fragments.EvolucionDetalle",
-					id: this.getView().getId(),
-					controller: this
-				}).then((oDialog) => {
-					this._oDetalleHistoricoDialog = oDialog;
-					this.getView().addDependent(oDialog);
+		// 	if (!this._oDetalleHistoricoDialog) {
+		// 		sap.ui.core.Fragment.load({
+		// 			name: "Transener.Operaciones.EquiposPenalidades.view.Fragments.EvolucionDetalle",
+		// 			id: this.getView().getId(),
+		// 			controller: this
+		// 		}).then((oDialog) => {
+		// 			this._oDetalleHistoricoDialog = oDialog;
+		// 			this.getView().addDependent(oDialog);
 
 
-					oDialog.setModel(oDetailModel, "detalleHistoricoModel");
+		// 			oDialog.setModel(oDetailModel, "detalleHistoricoModel");
 
-					oDialog.open();
-				});
-			} else {
+		// 			oDialog.open();
+		// 		});
+		// 	} else {
 
-				this._oDetalleHistoricoDialog.setModel(oDetailModel, "detalleHistoricoModel");
-				this._oDetalleHistoricoDialog.open();
-			}
-		},
+		// 		this._oDetalleHistoricoDialog.setModel(oDetailModel, "detalleHistoricoModel");
+		// 		this._oDetalleHistoricoDialog.open();
+		// 	}
+		// },
 
 
 
@@ -860,5 +886,129 @@ sap.ui.define([
 			["LineasTable", "TransformadoresTable", "ReactoresTable", "AutomatismosTable", "ConexionesTable"]
 				.forEach(id => this.byId(id)?.rebindTable());
 		},
+		openEquipoDialog: async function ({ data, readOnly = false }) {
+  const oView = this.getView();
+
+  if (!this._oDialogEdit) {
+    const dlg = await sap.ui.core.Fragment.load({
+      name: "Transener.Operaciones.EquiposPenalidades.view.Fragments.EditarEquipo",
+      id: oView.getId(),
+      controller: this
+    });
+    this._oDialogEdit = dlg;
+    oView.addDependent(dlg);
+    this._oDialogEdit.attachAfterClose(ev => ev.getSource().destroy());
+  }
+
+  // NO mutar el original
+  const payload = JSON.parse(JSON.stringify(data || {}));
+
+  // En edición, mantené tus normalizadores originales;
+  // en readOnly no hace falta (igual ya te llega mapeado)
+  if (!readOnly) {
+    payload.Remuneracion   = payload.Remuneracion === "X";
+    payload.Penaliza       = payload.Penaliza === "X";
+    payload.Flagperdidarem = payload.Flagperdidarem === "X";
+
+    const toSelectedKeys = (v) => {
+      if (Array.isArray(v)) return v.map(String).map(s => s.toUpperCase().trim()).filter(Boolean);
+      if (v == null) return [];
+      return String(v).toUpperCase().replace(/[;,|]/g, " ").split(/\s+/).map(s => s.trim()).filter(Boolean);
+    };
+    payload.RegionpenalidadesKeys = toSelectedKeys(payload.Regionpenalidades);
+  }
+
+  const editModel = new sap.ui.model.json.JSONModel({
+    ...payload,
+    readOnly,
+    _headerTitle: readOnly ? this.getResourceBundle().getText("ed_title_detalle") 
+                           : this.getResourceBundle().getText("ed_title") // tu i18n>ed_title de edición
+  });
+
+  this._oDialogEdit.setModel(editModel, "editModel");
+
+  // Filtros por empresa SOLO cuando es edición
+  if (!readOnly) {
+    const sEmpresa = this.getModel("viewModel").getProperty("/sociedad");
+    const aFilters = [ new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa) ];
+    this.byId("selectPenalidades")?.getBinding("items")?.filter(aFilters);
+    this.byId("selectTension")?.getBinding("items")?.filter(aFilters);
+    this.byId("selectNemo")?.getBinding("items")?.filter(aFilters);
+  }
+
+  this._oDialogEdit.open();
+},
+ 
+		mapHistoricoToEdit: function (h) {
+			const get = (obj, ...keys) => keys.find(k => obj[k] !== undefined) ? obj[keys.find(k => obj[k] !== undefined)] : undefined;
+
+			// Utilidad para parsear "YYYYMMDD" a Date (si te llega así)
+			const parseYYYYMMDD = (s) => {
+				if (!s) return null;
+				const str = String(s);
+				if (!/^\d{8}$/.test(str)) return null;
+				const y = +str.slice(0, 4), m = +str.slice(4, 6) - 1, d = +str.slice(6, 8);
+				const dt = new Date(Date.UTC(y, m, d));
+				return isNaN(dt) ? null : dt;
+			};
+
+			// Convierte "M S" / "M,S" / ["M","S"] → ["M","S"]
+			const toSelectedKeys = (v) => {
+				if (Array.isArray(v)) return v.map(String).map(s => s.toUpperCase().trim()).filter(Boolean);
+				if (v == null) return [];
+				return String(v).toUpperCase().replace(/[;,|]/g, " ").split(/\s+/).map(s => s.trim()).filter(Boolean);
+			};
+
+			return {
+				// Header (los dos títulos del fragmento de edición ya leen editModel>)
+				Codigoequipo: get(h, "CODIGOEQUIPO", "CODIGO", "Codigo") || "",
+				Descripcion: get(h, "DESCRIPCION", "Descripcion") || "",
+				Nroequipocammesa: get(h, "NROEQUIPOCAMMESA") || "",
+				Descequipocammesa: get(h, "DESCEQUIPOCAMMESA") || "",
+
+				Empresa: get(h, "EMPRESA", "Empresa") || "",
+				// <- Tu caso puntual
+				EmpresaInt: get(h, "EMPRESA_INT") || "",
+
+				// Tu fragmento de edición usa PtoCon para formatters (isLinea / isTransformador)
+				PtoCon: get(h, "PTO_CON", "TIPOEQUIPO") || "",
+
+				// Fechas (si vinieran en Date, quedan igual; si en YYYYMMDD, las parsea)
+				Fechainicioactividad: get(h, "Fechainicioactividad") ?? parseYYYYMMDD(get(h, "DESDE")),
+				Fechafinactividad: get(h, "Fechafinactividad") ?? parseYYYYMMDD(get(h, "HASTA")),
+
+				// 1ra columna
+				Potencia: get(h, "POTENCIA_DIR", "POTENCIA"),
+				Tension: get(h, "TENSION_DIR", "TENSION") || "",
+				Clasepenalizacion: get(h, "CLASEPENALIZACION") || "",
+				Longitudlineas: get(h, "LONGITUDLINEAS"),
+				KMLineasNorte: get(h, "KMLINEASNORTE"),
+				KMLineasCentroEste: get(h, "KMLINEASCENTROESTE", "KMLINEASCE"),
+				KMLineasSur: get(h, "KMLINEASSUR"),
+
+				// 2da columna
+				Nemo: get(h, "NEMO") || "",
+				Elemento: get(h, "ELEMENTO") || "",
+				Observaciones: get(h, "OBSERVACIONES") || "",
+
+				Coefreduc: get(h, "COEFICIENTE_RED", "COEFRED"),
+				Hastacoeficiente: get(h, "HASTACOEFICIENTE") ?? parseYYYYMMDD(get(h, "HASTA_COEF_SUP")),
+				Coeficiente: get(h, "COEFICIENTE"),
+
+				// Región
+				Regionpenalidades: get(h, "REGIONPENALIDADES") || "",
+				RegionpenalidadesKeys: toSelectedKeys(get(h, "REGIONPENALIDADES")),
+
+				// Switches (solo mostrativos en readOnly)
+				Remuneracion: !!(get(h, "REMUNERACION") === "X" || get(h, "REMUNERACION") === true),
+				Penaliza: !!(get(h, "PENALIZA") === "X" || get(h, "PENALIZA") === true),
+				Flagperdidarem: !!(get(h, "FLAGPERDIDAREM") === "X" || get(h, "FLAGPERDIDAREM") === true),
+
+				// Fecha de última modif si la tenés
+				FechaMod: get(h, "FECHAMOD") ? parseYYYYMMDD(get(h, "FECHAMOD")) : null
+			};
+		},
+
+
 	});
 });
