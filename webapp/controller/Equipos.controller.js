@@ -214,10 +214,19 @@ sap.ui.define([
 					return [];
 				};
 
-				const addEQorOR = (path, values) => {
+				// const addEQorOR = (path, values) => {
+				// 	if (!values.length) return;
+				// 	if (values.length === 1) aSmartFilters.push(new Filter(path, FilterOperator.EQ, values[0]));
+				// 	else aSmartFilters.push(new Filter(values.map(v => new Filter(path, FilterOperator.EQ, v)), false)); // OR
+				// };
+				const addEQorOR = (path, values, operator = FilterOperator.EQ) => {
 					if (!values.length) return;
-					if (values.length === 1) aSmartFilters.push(new Filter(path, FilterOperator.EQ, values[0]));
-					else aSmartFilters.push(new Filter(values.map(v => new Filter(path, FilterOperator.EQ, v)), false)); // OR
+
+					if (values.length === 1) {
+						aSmartFilters.push(new Filter(path, operator, values[0]));
+					} else {
+						aSmartFilters.push(new Filter(values.map(v => new Filter(path, operator, v)), false)); // OR
+					}
 				};
 
 				// 👇 keys reales de tu SFB
@@ -226,6 +235,8 @@ sap.ui.define([
 				addEQorOR("Nemo", readValues(byKey("Nemo")));
 				addEQorOR("FechaInicio", readValues(byKey("FechaDesde")));
 				addEQorOR("FechaFin", readValues(byKey("FechaHasta")));
+				addEQorOR("Codigoequipo", readValues(byKey("Codigoequipo")), FilterOperator.Contains);
+
 			}
 
 

@@ -160,7 +160,7 @@
 			"Empresa": "100",
 			"Tipo": "RT",
 			"Grupo": "003",
-			"Descripcion": "REACTOR DE TERCIARIOS"
+			"Descripcion": "REACTOR DE TRANSFORMADOR"
 		},
 		{
 			"Empresa": "100",
@@ -256,7 +256,7 @@
 			"Empresa": "300",
 			"Tipo": "RT",
 			"Grupo": "003",
-			"Descripcion": "REACTOR DE TERCIARIOS"
+			"Descripcion": "REACTOR DE TRANSFORMADOR"
 		},
 		{
 			"Empresa": "300",
