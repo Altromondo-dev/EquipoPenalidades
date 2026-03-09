@@ -390,15 +390,15 @@ sap.ui.define([
 				}
 
 				const oCodigoEquipo = oSFB.getControlByKey?.("Codigoequipo");
-				const codigoEquipoVal = (oCodigoEquipo?.getValue?.().trim() || "").toUpperCase();
+				const codigoEquipoVal = (oCodigoEquipo?.getValue?.().trim() || "")
 				if (codigoEquipoVal) {
-					aCustomFilters.push(new Filter("Codigoequipo", FilterOperator.Contains, codigoEquipoVal));
+					aCustomFilters.push(new Filter("Codigoequipo", FilterOperator.Contains, codigoEquipoVal.toUpperCase()));
 				}
 
 				const oDescripcion = oSFB.getControlByKey?.("Descripcion");
-				const descripcionVal = (oDescripcion?.getValue?.().trim() || "").toUpperCase();
+				const descripcionVal = (oDescripcion?.getValue?.().trim() || "")
 				if (descripcionVal) {
-					aCustomFilters.push(new Filter("Descripcion", FilterOperator.Contains, descripcionVal));
+					aCustomFilters.push(new Filter("Descripcion", FilterOperator.Contains, descripcionVal.toUpperCase()));
 				}
 			}
 
@@ -824,6 +824,7 @@ sap.ui.define([
 							delete oPayload.Hastacoeficiente;
 						} else {
 							oPayload.FechaMod = dSel;
+							oPayload.Desde = dSel
 						}
 
 						oDialogEdit.setBusy(true);
