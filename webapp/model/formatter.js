@@ -39,6 +39,15 @@ sap.ui.define([], function () {
             return TRANSFREACT.has(norm(sTipoEquipo));
         },
 
+        isConexion: function (sTipoEquipo) {
+            return CONEXIONES.has(norm(sTipoEquipo));
+        },
+
+        isReactivoOConexion: function (sTipoEquipo) {
+            var v = norm(sTipoEquipo);
+            return (TRANSFREACT.has(v) && v !== "TR" && v !== "AU") || CONEXIONES.has(v);
+        },
+
 
         // Devuelve la categoría en texto: LINEA | TRANSFORMADOR | REACTOR | OTRO
         categoriaEquipo: function (sTipoEquipo) {

@@ -5,17 +5,23 @@
         <Table items="{historicoEquipoModel>/}">
             <columns>
                 <Column><Text text="Codigo"/></Column>
-                <Column><Text text="Bde"/></Column>
-                <Column><Text text="Pagotran"/></Column>
+                <!-- <Column><Text text="Bde"/></Column>
+                <Column><Text text="Pagotran"/></Column> -->
                 <!-- <Column><Text text="Descripción"/></Column> -->
                 <Column><Text text="Fecha desde"/></Column>
                 <Column><Text text="Fecha hasta"/></Column>
                 <Column><Text text="Fecha de E. Comercial"/></Column>
                 <Column><Text text="Fecha de S. Comercial"/></Column>
-                <Column><Text text="Premio"/></Column>
-                <Column><Text text="MVA (Potencia)"/></Column>
+                <!-- <Column><Text text="Premio"/></Column> -->
+                <!-- <Column><Text text="MVA (Potencia)"/></Column>
                 <Column><Text text="Observ."/></Column>
-                <Column><Text text="Coef Remu"/></Column>
+                <Column><Text text="Coef Remu"/></Column> -->
+                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'}"><Text text="Longitud"/></Column>
+                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isTransformador'}"><Text text="Potencia"/></Column>
+                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isReactivoOConexion'}"><Text text="Tensión"/></Column>
+                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isReactivoOConexion'}"><Text text="Nemo"/></Column>
+                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isConexion'}"><Text text="Descripción"/></Column>
+                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isConexion'}"><Text text="Estación"/></Column>
                 <Column><Text text="Coef Superv"/></Column>
                 <Column><Text text="Hasta Superv."/></Column>
                 <Column><Text text=""/></Column>
@@ -31,15 +37,15 @@
                             state="{path:'historicoEquipoModel>_changedFields/CODIGOEQUIPO', formatter: '.formatter.stateForChanged'}"
                             inverted="{= ${historicoEquipoModel>_changedFields/CODIGOEQUIPO} }"/>
 
-                        <ObjectStatus
+                        <!-- <ObjectStatus
                             text="{historicoEquipoModel>ID_BDE}"
                             state="{path:'historicoEquipoModel>_changedFields/ID_BDE', formatter: '.formatter.stateForChanged'}"
-                            inverted="{= ${historicoEquipoModel>_changedFields/ID_BDE} }"/>
+                            inverted="{= ${historicoEquipoModel>_changedFields/ID_BDE} }"/> -->
 
-                        <ObjectStatus
+                        <!-- <ObjectStatus
                             text="{historicoEquipoModel>ID_PAGOTRAN}"
                             state="{path:'historicoEquipoModel>_changedFields/ID_PAGOTRAN', formatter: '.formatter.stateForChanged'}"
-                            inverted="{= ${historicoEquipoModel>_changedFields/ID_PAGOTRAN} }"/>
+                            inverted="{= ${historicoEquipoModel>_changedFields/ID_PAGOTRAN} }"/> -->
 
                         <ObjectStatus
                             text="{ path:'historicoEquipoModel>DESDE', formatter: '.formatter.formatDateFromYYYYMMDD' }"
@@ -61,17 +67,38 @@
                             state="{path:'historicoEquipoModel>_changedFields/FECHAFINACTIVIDAD', formatter: '.formatter.stateForChanged'}"
                             inverted="{= ${historicoEquipoModel>_changedFields/FECHAFINACTIVIDAD} }"/>
 
-                        <ObjectStatus
+                        <!-- <ObjectStatus
                             text="{historicoEquipoModel>PREMIO}"
                             state="{path:'historicoEquipoModel>_changedFields/PREMIO', formatter: '.formatter.stateForChanged'}"
-                            inverted="{= ${historicoEquipoModel>_changedFields/PREMIO} }"/>
+                            inverted="{= ${historicoEquipoModel>_changedFields/PREMIO} }"/> -->
+
+                        <ObjectStatus
+                            text="{historicoEquipoModel>LONGITUDLINEAS}"
+                            visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'}"/>
 
                         <ObjectStatus
                             text="{historicoEquipoModel>POTENCIA}"
                             state="{path:'historicoEquipoModel>_changedFields/POTENCIA', formatter: '.formatter.stateForChanged'}"
-                            inverted="{= ${historicoEquipoModel>_changedFields/POTENCIA} }"/>
+                            inverted="{= ${historicoEquipoModel>_changedFields/POTENCIA} }"
+                            visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isTransformador'}"/>
 
                         <ObjectStatus
+                            text="{historicoEquipoModel>TENSION_DIR}"
+                            visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isReactivoOConexion'}"/>
+
+                        <ObjectStatus
+                            text="{historicoEquipoModel>NEMO}"
+                            visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isReactivoOConexion'}"/>
+
+                        <ObjectStatus
+                            text="{historicoEquipoModel>DESCRIPCION}"
+                            visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isConexion'}"/>
+
+                        <ObjectStatus
+                            text="{historicoEquipoModel>UBICACION}"
+                            visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isConexion'}"/>
+
+                        <!-- <ObjectStatus
                             text="{historicoEquipoModel>OBSERVACIONES}"
                             state="{path:'historicoEquipoModel>_changedFields/OBSERVACIONES', formatter: '.formatter.stateForChanged'}"
                             inverted="{= ${historicoEquipoModel>_changedFields/OBSERVACIONES} }"/>
@@ -79,7 +106,7 @@
                         <ObjectStatus
                             text="{historicoEquipoModel>COEFREDUC}"
                             state="{path:'historicoEquipoModel>_changedFields/COEFREDUC', formatter: '.formatter.stateForChanged'}"
-                            inverted="{= ${historicoEquipoModel>_changedFields/COEFREDUC} }"/>
+                            inverted="{= ${historicoEquipoModel>_changedFields/COEFREDUC} }"/> -->
 
                         <ObjectStatus
                             text="{historicoEquipoModel>COEFICIENTE}"

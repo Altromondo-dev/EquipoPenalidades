@@ -64,8 +64,8 @@
 														</form:FormElement>
 												<form:FormElement>
 													<form:fields>
-												<Input	value="{ path: 'detalleHistoricoAutoModel>/FechaFin', formatter: '.formatter.formatDateFromYYYYMMDD' }" enabled="false"/>
-																<!-- <DatePicker  value="{path:'detalleHistoricoAutoModel>/FECHAFINACTIVIDAD', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy', UTC: true}}" enabled="false"/> -->
+												<!-- <Input	value="{ path: 'detalleHistoricoAutoModel>/FechaFin', formatter: '.formatter.formatDateFromYYYYMMDD' }" enabled="false"/> -->
+																<DatePicker  value="{path:'detalleHistoricoAutoModel>/FechaFin', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy', UTC: true}}" enabled="false"/>
 													</form:fields>
 													<form:label>
 														<Label text="{i18n>ed_finAct}"/>
