@@ -1410,11 +1410,16 @@ sap.ui.define([
 						const arr = (oData.results || []).slice();
 
 						if (arr.length > 0) {
-							// 1) Ordenar DESC por DESDE (ajustá si querés otro campo)
+							// 1) Ordenar DESC por FECHA_MOD, luego DESDE, luego orden original invertido
+							arr.forEach((r, i) => { r._origIndex = i; });
 							arr.sort((a, b) => {
+								const ma = normByField("FECHA_MOD", a.FECHA_MOD);
+								const mb = normByField("FECHA_MOD", b.FECHA_MOD);
+								if ((mb ?? 0) !== (ma ?? 0)) return (mb ?? 0) - (ma ?? 0);
 								const da = normByField("DESDE", a.DESDE);
 								const db = normByField("DESDE", b.DESDE);
-								return (db ?? 0) - (da ?? 0);
+								if ((db ?? 0) !== (da ?? 0)) return (db ?? 0) - (da ?? 0);
+								return b._origIndex - a._origIndex;
 							});
 
 							// 2) Marcar cambios por-campo vs. el registro anterior
@@ -1455,6 +1460,7 @@ sap.ui.define([
 								// asegurar modelos (por si editModel está en _oDialogEdit)
 								this._oHistoricoEquipoDialog.setModel(this._oDialogEdit.getModel("editModel"), "editModel");
 								this._oHistoricoEquipoDialog.setModel(ModelHelper.getModel(this.getView(), "historicoEquipoModel"), "historicoEquipoModel");
+								this._oHistoricoEquipoDialog.setModel(this.getModel("viewModel"), "viewModel");
 
 								this._oHistoricoEquipoDialog.open();
 							}
@@ -1674,12 +1680,14 @@ sap.ui.define([
 
 
 					oDialog.setModel(oDetailModel, "detalleHistoricoModel");
+					oDialog.setModel(this.getModel("viewModel"), "viewModel");
 
 					oDialog.open();
 				});
 			} else {
 
 				this._oDetalleHistoricoDialog.setModel(oDetailModel, "detalleHistoricoModel");
+				this._oDetalleHistoricoDialog.setModel(this.getModel("viewModel"), "viewModel");
 				this._oDetalleHistoricoDialog.open();
 			}
 		},

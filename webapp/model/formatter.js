@@ -48,6 +48,11 @@ sap.ui.define([], function () {
             return (TRANSFREACT.has(v) && v !== "TR" && v !== "AU") || CONEXIONES.has(v);
         },
 
+        isTransformadorReactivoOConexion: function (sTipoEquipo) {
+            var v = norm(sTipoEquipo);
+            return TRANSFREACT.has(v) || CONEXIONES.has(v);
+        },
+
 
         // Devuelve la categoría en texto: LINEA | TRANSFORMADOR | REACTOR | OTRO
         categoriaEquipo: function (sTipoEquipo) {
@@ -118,6 +123,14 @@ sap.ui.define([], function () {
     },
     stateForChanged: function (changed) {
     return changed ? sap.ui.core.ValueState.Warning : sap.ui.core.ValueState.None;
-  }
+  },
+
+    isEmpresa300: function (sEmpresa) {
+        return String(sEmpresa) === "300";
+    },
+
+    isNotEmpresa300: function (sEmpresa) {
+        return String(sEmpresa) !== "300";
+    }
 }
 });
