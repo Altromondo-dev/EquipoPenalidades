@@ -101,7 +101,7 @@
 																<Label text="{i18n>ed_pot}"/>
 															</form:label>
 														</form:FormElement>
-												<form:FormElement visible="{path: 'viewModel>/sociedad', formatter: '.formatter.isEmpresa300'}">
+												<form:FormElement visible="{path: 'detalleHistoricoModel>/TIPOEQUIPO', formatter: '.formatter.isLinea'}">
 													<form:fields>
 														<Input value="{detalleHistoricoModel>/TENSION_DIR}" enabled="false" />
 
@@ -168,7 +168,7 @@
 										<form:FormContainer>
 											<form:formElements>
 
-												<form:FormElement visible="{path: 'viewModel>/sociedad', formatter: '.formatter.isEmpresa300'}">
+												<form:FormElement >
 													<form:fields>
 														<Input maxLength="40" value="{detalleHistoricoModel>/NEMO}" enabled="false"/>
 

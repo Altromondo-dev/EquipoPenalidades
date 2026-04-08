@@ -494,6 +494,7 @@ sap.ui.define([
 			if (opts?.normalizeEqPaths && opts.normalizeEqPaths.size) {
 				m.filters = this.normalizeEqPaths(m.filters || [], opts.normalizeEqPaths);
 			}
+
 		},
 
 		_stripFiltersByPath: function (aFilters, banPaths) {
