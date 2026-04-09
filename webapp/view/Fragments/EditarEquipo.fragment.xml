@@ -125,12 +125,12 @@
 																<Label text="{i18n>ed_pot}"/>
 															</form:label>
 														</form:FormElement>
-														<form:FormElement visible="{= !${editModel>/_isAutomatismo} }">
+														<form:FormElement visible="{parts: [{path: 'editModel>/_isAutomatismo'}, {path: 'editModel>/PtoCon'}], formatter: '.formatter.showTensionEdit'}">
 															<form:fields>
 																<!--<Input maxLength="20" value="{editModel>/Tension}"/>-->
-																<Select id="selectTension" forceSelection="false" selectedKey="{editModel>/Tension}" items="{Desplegables>/Tensiones}">
-																	<core:Item key="{Desplegables>Clave}" text="{Desplegables>Descripcion}"/>
-																</Select>
+																<MultiComboBox id="selectTension" selectedKeys="{editModel>/TensionKeys}" items="{Desplegables>/Tensiones}">
+																	<core:ListItem key="{Desplegables>Clave}" text="{Desplegables>Descripcion}"/>
+																</MultiComboBox>
 															</form:fields>
 															<form:label>
 																<Label text="{i18n>ed_ten}"/>

@@ -63,6 +63,10 @@ sap.ui.define([], function () {
             return TRANSFREACT.has(v) && v !== "TR" && v !== "AU";
         },
 
+        showTensionEdit: function (bIsAutomatismo, sPtoCon) {
+            if (!bIsAutomatismo) return true;
+            return TRANSFREACT.has(norm(sPtoCon));
+        },
 
         // Devuelve la categoría en texto: LINEA | TRANSFORMADOR | REACTOR | OTRO
         categoriaEquipo: function (sTipoEquipo) {

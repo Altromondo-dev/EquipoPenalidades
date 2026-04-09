@@ -58,8 +58,28 @@
 		},
 		{
 			"Empresa": "100",
-			"Clave": "13,2",
-			"Descripcion": "13,2"
+			"Clave": "13.2",
+			"Descripcion": "13.2"
+		},
+		{
+			"Empresa": "100",
+			"Clave": "13.8",
+			"Descripcion": "13.8"
+		},
+		{
+			"Empresa": "100",
+			"Clave": "138",
+			"Descripcion": "138"
+		},
+		{
+			"Empresa": "100",
+			"Clave": "34.5",
+			"Descripcion": "34.5"
+		},
+		{
+			"Empresa": "100",
+			"Clave": "525",
+			"Descripcion": "525"
 		},
 		{
 			"Empresa": "300",
@@ -88,8 +108,28 @@
 		},
 		{
 			"Empresa": "300",
-			"Clave": "13,2",
-			"Descripcion": "13,2"
+			"Clave": "13.2",
+			"Descripcion": "13.2"
+		},
+		{
+			"Empresa": "300",
+			"Clave": "13.8",
+			"Descripcion": "13.8"
+		},
+		{
+			"Empresa": "300",
+			"Clave": "138",
+			"Descripcion": "138"
+		},
+		{
+			"Empresa": "300",
+			"Clave": "34.5",
+			"Descripcion": "34.5"
+		},
+		{
+			"Empresa": "300",
+			"Clave": "525",
+			"Descripcion": "525"
 		}
 	],
 	"Elementos": [

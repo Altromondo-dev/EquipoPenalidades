@@ -652,6 +652,12 @@ sap.ui.define([
 			};
 			oData.RegionpenalidadesKeys = toSelectedKeys(oData.Regionpenalidades);
 
+			// ---- Tension a selectedKeys (separado por /) ----
+			oData.TensionKeys = (function (v) {
+				if (v == null) return [];
+				return String(v).split("/").map(function (s) { return s.trim(); }).filter(Boolean);
+			})(oData.Tension);
+
 			Fragment.load({
 				name: "Transener.Operaciones.EquiposPenalidades.view.Fragments.EditarEquipo",
 				id: oView.getId(),
@@ -783,11 +789,15 @@ sap.ui.define([
 				oData.Regionpenalidades = (oData.RegionpenalidadesKeys || []).join(" ");
 			}
 
+			// ---- TensionKeys a Tension (separado por /) ----
+			oData.Tension = (oData.TensionKeys || []).join("/");
+
 			oData.Remuneracion = oData.Remuneracion ? "X" : "";
 			oData.Penaliza = oData.Penaliza ? "X" : "";
 			oData.Flagperdidarem = oData.Flagperdidarem ? "X" : "";
 
 			delete oData.RegionpenalidadesKeys;
+			delete oData.TensionKeys;
 
 			const oDatePicker = new sap.m.DatePicker({
 				valueFormat: "yyyy-MM-dd",

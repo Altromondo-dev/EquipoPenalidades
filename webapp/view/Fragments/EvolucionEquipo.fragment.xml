@@ -12,8 +12,8 @@
                 <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'}"><Text text="Km Lineas (Longitud)"/></Column>
                 <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isTrafo'}"><Text text="MVA (Potencia)"/></Column>
                 <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isReactor'}"><Text text="MVAr (Potencia)"/></Column>
-                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isReactivoOConexion'}"><Text text="Tensión"/></Column>
-                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isReactivoOConexion'}"><Text text="Nemo"/></Column>
+                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isTransformadorReactivoOConexion'}"><Text text="Tensión"/></Column>
+                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isTransformadorReactivoOConexion'}"><Text text="Nemo"/></Column>
                 <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isConexion'}" width="12em"><Text text="Descripción"/></Column>
                 <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isConexion'}"><Text text="Estación"/></Column>
                 <Column><Text text="Coef Superv"/></Column>
@@ -68,12 +68,12 @@
                             visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isReactor'}"/>
 
                         <ObjectStatus
-                            text="{historicoEquipoModel>TENSION_DIR}"
-                            visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isReactivoOConexion'}"/>
+                            text="{historicoEquipoModel>TENSION}"
+                            visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isTransformadorReactivoOConexion'}"/>
 
                         <ObjectStatus
                             text="{historicoEquipoModel>NEMO}"
-                            visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isReactivoOConexion'}"/>
+                            visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isTransformadorReactivoOConexion'}"/>
 
                         <ObjectStatus
                             text="{historicoEquipoModel>DESCRIPCION}"

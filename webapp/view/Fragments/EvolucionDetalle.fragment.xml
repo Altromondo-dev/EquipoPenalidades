@@ -95,15 +95,15 @@
 												</form:FormElement>
 													<form:FormElement visible="{path: 'detalleHistoricoModel>/TIPOEQUIPO', formatter: '.formatter.isTransformador'}">
 															<form:fields>
-																<Input type="Number" value="{editModel>/Potencia}"/>
+																<Input type="Number" value="{editModel>/POTENCIA}"/>
 															</form:fields>
 															<form:label>
 																<Label text="{i18n>ed_pot}"/>
 															</form:label>
 														</form:FormElement>
-												<form:FormElement visible="{path: 'detalleHistoricoModel>/TIPOEQUIPO', formatter: '.formatter.isLinea'}">
+												<form:FormElement>
 													<form:fields>
-														<Input value="{detalleHistoricoModel>/TENSION_DIR}" enabled="false" />
+														<Input value="{detalleHistoricoModel>/TENSION}" enabled="false" />
 
 													</form:fields>
 													<form:label>
