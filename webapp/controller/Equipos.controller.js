@@ -682,8 +682,27 @@ sap.ui.define([
 					var aFilters = [new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa)];
 
 					this.byId("selectPenalidades").getBinding("items").filter(aFilters);
-					this.byId("selectTension").getBinding("items").filter(aFilters);
 					this.byId("selectNemo").getBinding("items").filter(aFilters);
+
+					// Tensiones: para Conexiones (P1-P6) filtrar solo las permitidas
+					var TENSION_CONEXIONES = {
+						"100": ["500", "220", "132"],
+						"300": ["500", "220", "132", "66", "33", "13.2"]
+					};
+					var sPtoCon = oData.PtoCon;
+					var bIsConexion = ["P1","P2","P3","P4","P5","P6"].indexOf(sPtoCon) >= 0;
+					var aTensionFilters = [new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, sEmpresa)];
+
+					if (bIsConexion && TENSION_CONEXIONES[sEmpresa]) {
+						var aAllowed = TENSION_CONEXIONES[sEmpresa];
+						aTensionFilters.push(new sap.ui.model.Filter({
+							filters: aAllowed.map(function(t) {
+								return new sap.ui.model.Filter("Clave", sap.ui.model.FilterOperator.EQ, t);
+							}),
+							and: false
+						}));
+					}
+					this.byId("selectTension").getBinding("items").filter(aTensionFilters);
 				}.bind(this));
 
 				oPopup.open();
@@ -833,6 +852,8 @@ sap.ui.define([
 							oPayload.FechaMod = dSel;
 							delete oPayload.Regionpenalidades;
 							delete oPayload.Hastacoeficiente;
+							delete oPayload.Tension;
+							delete oPayload.TensionKeys;
 						} else {
 							oPayload.FechaMod = dSel;
 							oPayload.Desde = dSel
