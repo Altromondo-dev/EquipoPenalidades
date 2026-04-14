@@ -1400,7 +1400,6 @@ sap.ui.define([
 				"CODIGOEQUIPO",
 				"ID_BDE",
 				"ID_PAGOTRAN",
-				"DESDE",
 				"HASTA",
 				"FECHAINICIOACTIVIDAD",
 				"FECHAFINACTIVIDAD",
@@ -1409,7 +1408,16 @@ sap.ui.define([
 				"OBSERVACIONES",
 				"COEFREDUC",
 				"COEFICIENTE",
-				"HASTACOEFICIENTE"
+				"HASTACOEFICIENTE",
+				"REGIONPENALIDADES",
+				"REMUNERACION",
+				"PENALIZA",
+				"FLAGPERDIDAREM",
+				"ELEMENTO",
+				"CLASEPENALIZACION",
+				"TENSION",
+				"NEMO",
+				"LONGITUDLINEAS"
 			];
 
 			// === Lógica original con mejoras ===
@@ -1454,11 +1462,44 @@ sap.ui.define([
 								return b._origIndex - a._origIndex;
 							});
 
-							// 2) Marcar cambios por-campo vs. el registro anterior
-							let prev = null;
+							// 2) Construir registro virtual del estado actual para comparar contra el primer histórico
+							const oEditData = this._oDialogEdit && this._oDialogEdit.getModel("editModel")
+								? this._oDialogEdit.getModel("editModel").getData()
+								: null;
+
+							let prevFromCurrent = null;
+							if (oEditData) {
+								prevFromCurrent = {
+									CODIGOEQUIPO: oEditData.Codigoequipo,
+									ID_BDE: oEditData.IdBde,
+									ID_PAGOTRAN: oEditData.IdPagoTran,
+									DESDE: oEditData.Desde,
+									HASTA: oEditData.Hasta,
+									FECHAINICIOACTIVIDAD: oEditData.Fechainicioactividad,
+									FECHAFINACTIVIDAD: oEditData.Fechafinactividad,
+									PREMIO: oEditData.Premio,
+									POTENCIA: oEditData.Potencia,
+									OBSERVACIONES: oEditData.Observaciones,
+									COEFREDUC: oEditData.Coefreduc,
+									COEFICIENTE: oEditData.Coeficiente,
+									HASTACOEFICIENTE: oEditData.Hastacoeficiente,
+									REGIONPENALIDADES: oEditData.Regionpenalidades,
+									REMUNERACION: oEditData.Remuneracion ? "X" : "",
+									PENALIZA: oEditData.Penaliza ? "X" : "",
+									FLAGPERDIDAREM: oEditData.Flagperdidarem ? "X" : "",
+									ELEMENTO: oEditData.Elemento,
+									CLASEPENALIZACION: oEditData.Clasepenalizacion,
+									TENSION: oEditData.Tension,
+									NEMO: oEditData.Nemo,
+									LONGITUDLINEAS: oEditData.Longitudlineas
+								};
+							}
+
+							// 3) Marcar cambios por-campo vs. el registro anterior (el primero se compara contra el actual)
+							let prev = prevFromCurrent;
 							for (const rec of arr) {
 								rec._changed = false;
-								rec._changedFields = {}; // ej: { DESDE: true, PREMIO: true }
+								rec._changedFields = {};
 
 								if (prev) {
 									compareFields.forEach(f => {
@@ -1473,7 +1514,7 @@ sap.ui.define([
 								prev = rec;
 							}
 
-							// 3) Setear modelo
+							// 4) Setear modelo
 							ModelHelper.getModel(this.getView(), "historicoEquipoModel").setData(arr);
 
 							// 4) Abrir diálogo si corresponde
