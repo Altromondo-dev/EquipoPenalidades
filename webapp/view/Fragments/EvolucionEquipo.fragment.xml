@@ -1,34 +1,35 @@
 <Dialog id="historicoDialog" title="Histórico del Equipo {editModel>/Codigoequipo} - {editModel>/Descripcion}"
     xmlns="sap.m"
-    xmlns:core="sap.ui.core">
-    <VBox>
-        <Table items="{historicoEquipoModel>/}">
+    xmlns:core="sap.ui.core"
+    stretch="true">
+    <ScrollContainer height="100%" width="100%" horizontal="true" vertical="true">
+        <Table items="{historicoEquipoModel>/}" fixedLayout="false">
             <columns>
-                <Column><Text text="Codigo"/></Column>
-                <Column><Text text="ID BDE"/></Column>
-                <Column><Text text="ID PagoTran"/></Column>
-                <Column><Text text="Fecha desde"/></Column>
-                <Column><Text text="Fecha hasta"/></Column>
-                <Column><Text text="Fecha de E. Comercial"/></Column>
-                <Column><Text text="Fecha de S. Comercial"/></Column>
-                <Column><Text text="Tensión"/></Column>
-                <Column><Text text="Nemo"/></Column>
-                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'}"><Text text="Km Lineas (Longitud)"/></Column>
-                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isTrafo'}"><Text text="MVA (Potencia)"/></Column>
-                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isReactor'}"><Text text="MVAr (Potencia)"/></Column>
-                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isConexion'}" width="12em"><Text text="Descripción"/></Column>
-                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isConexion'}"><Text text="Estación"/></Column>
-                <Column visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'}"><Text text="Clase Penalización"/></Column>
-                <Column><Text text="Elemento"/></Column>
-                <Column><Text text="Observaciones"/></Column>
-                <Column><Text text="Coef Superv"/></Column>
-                <Column><Text text="Hasta Superv."/></Column>
-                <Column><Text text="Coef Remun."/></Column>
-                <Column><Text text="Región"/></Column>
-                <Column><Text text="Remun."/></Column>
-                <Column><Text text="Penaliza"/></Column>
-                <Column><Text text="Premio"/></Column>
-                <Column><Text text=""/></Column>
+                <Column width="8em"><Text text="Codigo"/></Column>
+                <Column width="6em"><Text text="ID BDE"/></Column>
+                <Column width="7em"><Text text="ID PagoTran"/></Column>
+                <Column width="8em"><Text text="Fecha desde"/></Column>
+                <Column width="8em"><Text text="Fecha hasta"/></Column>
+                <Column width="8em"><Text text="Fecha E. Comercial"/></Column>
+                <Column width="8em"><Text text="Fecha S. Comercial"/></Column>
+                <Column width="5em"><Text text="Tensión"/></Column>
+                <Column width="8em"><Text text="Nemo"/></Column>
+                <Column width="8em" visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'}"><Text text="Km Lineas (Longitud)"/></Column>
+                <Column width="7em" visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isTrafo'}"><Text text="MVA (Potencia)"/></Column>
+                <Column width="7em" visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isReactor'}"><Text text="MVAr (Potencia)"/></Column>
+                <Column width="14em" visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isConexion'}"><Text text="Descripción"/></Column>
+                <Column width="9em" visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isConexion'}"><Text text="Estación"/></Column>
+                <Column width="6em" visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'}"><Text text="Clase Penaliz."/></Column>
+                <Column width="6em"><Text text="Elemento"/></Column>
+                <Column width="10em"><Text text="Observaciones"/></Column>
+                <Column width="6em"><Text text="Coef Superv"/></Column>
+                <Column width="8em"><Text text="Hasta Superv."/></Column>
+                <Column width="6em"><Text text="Coef Remun."/></Column>
+                <Column width="5em"><Text text="Región"/></Column>
+                <Column width="5em"><Text text="Remun."/></Column>
+                <Column width="5em"><Text text="Penaliza"/></Column>
+                <Column width="5em"><Text text="Premio"/></Column>
+                <Column width="3.5em"><Text text=""/></Column>
             </columns>
 
             <items>
@@ -162,7 +163,7 @@
                 </ColumnListItem>
             </items>
         </Table>
-    </VBox>
+    </ScrollContainer>
 
     <beginButton>
         <Button text="Cerrar" press="onCloseHistoricoDialog"/>

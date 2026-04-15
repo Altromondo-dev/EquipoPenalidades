@@ -1357,6 +1357,7 @@ sap.ui.define([
 				if (!s) return null;
 				if (s instanceof Date) return s;
 				const t = String(s).trim();
+				if (/^0{8}$/.test(t)) return null; // "00000000" → null
 				if (/^\d{8}$/.test(t)) { // yyyymmdd
 					const y = +t.slice(0, 4), m = +t.slice(4, 6) - 1, d = +t.slice(6, 8);
 					return new Date(y, m, d);
@@ -1388,8 +1389,21 @@ sap.ui.define([
 				const dateFields = new Set(["DESDE", "HASTA", "FECHAINICIOACTIVIDAD", "FECHAFINACTIVIDAD", "HASTACOEFICIENTE"]);
 				const numFields = new Set(["PREMIO", "POTENCIA", "COEFREDUC", "COEFICIENTE"]);
 				if (dateFields.has(field)) {
+					if (!val) return null;
+					// String YYYYMMDD del histórico → usar directo sin crear Date (evita timezone)
+					if (typeof val === "string") {
+						const t = val.trim();
+						if (/^0{8}$/.test(t)) return null;
+						if (/^\d{8}$/.test(t)) return t;
+					}
+					// Date object (OData) o /Date(...)/ → extraer con UTC
 					const d = parseYYYYMMDD(val);
-					return d ? d.getTime() : null;
+					if (!d || isNaN(d.getTime())) return null;
+					const y = d.getUTCFullYear();
+					if (y === 0 || y < 1900) return null;
+					const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+					const dd = String(d.getUTCDate()).padStart(2, '0');
+					return `${y}${mm}${dd}`;
 				}
 				if (numFields.has(field)) return toNumber(val);
 				return (val ?? "").toString().trim();
@@ -1572,6 +1586,7 @@ sap.ui.define([
 				if (!s) return null;
 				if (s instanceof Date) return s;
 				const t = String(s).trim();
+				if (/^0{8}$/.test(t)) return null; // "00000000" → null
 				if (/^\d{8}$/.test(t)) { // yyyymmdd
 					const y = +t.slice(0, 4), m = +t.slice(4, 6) - 1, d = +t.slice(6, 8);
 					return new Date(y, m, d);
@@ -1603,8 +1618,19 @@ sap.ui.define([
 				const dateFields = new Set(["FechaInicio", "FechaFin"]);
 				const numFields = new Set([]);
 				if (dateFields.has(field)) {
+					if (!val) return null;
+					if (typeof val === "string") {
+						const t = val.trim();
+						if (/^0{8}$/.test(t)) return null;
+						if (/^\d{8}$/.test(t)) return t;
+					}
 					const d = parseYYYYMMDD(val);
-					return d ? d.getTime() : null;
+					if (!d || isNaN(d.getTime())) return null;
+					const y = d.getUTCFullYear();
+					if (y === 0 || y < 1900) return null;
+					const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+					const dd = String(d.getUTCDate()).padStart(2, '0');
+					return `${y}${mm}${dd}`;
 				}
 				if (numFields.has(field)) return toNumber(val);
 				return (val ?? "").toString().trim();
