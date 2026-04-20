@@ -850,6 +850,7 @@ sap.ui.define([
 
 						if (bIsAutomatismo) {
 							oPayload.FechaMod = dSel;
+							oPayload.FechaInicio = dSel;
 							delete oPayload.Regionpenalidades;
 							delete oPayload.Hastacoeficiente;
 							delete oPayload.Tension;
