@@ -1348,6 +1348,8 @@ sap.ui.define([
 			oSmartFilterBar.getControlByKey("Regionpenalidades").getBinding("items").filter(aFilters);
 
 			oSmartFilterBar.getControlByKey("Tipoequipo").getBinding("items").filter(aFilters);
+
+			oSmartFilterBar.getControlByKey("Elemento").getBinding("items").filter(aFilters);
 			this._loadNemos()
 
 		},
@@ -1415,7 +1417,7 @@ sap.ui.define([
 				"CODIGOEQUIPO",
 				"ID_BDE",
 				"ID_PAGOTRAN",
-				"HASTA",
+				"DESCRIPCION",
 				"FECHAINICIOACTIVIDAD",
 				"FECHAFINACTIVIDAD",
 				"PREMIO",
@@ -1489,7 +1491,7 @@ sap.ui.define([
 									ID_BDE: oEditData.IdBde,
 									ID_PAGOTRAN: oEditData.IdPagoTran,
 									DESDE: oEditData.Desde,
-									HASTA: oEditData.Hasta,
+									DESCRIPCION: oEditData.Descripcion,
 									FECHAINICIOACTIVIDAD: oEditData.Fechainicioactividad,
 									FECHAFINACTIVIDAD: oEditData.Fechafinactividad,
 									PREMIO: oEditData.Premio,
@@ -1694,11 +1696,38 @@ sap.ui.define([
 								return (db ?? 0) - (da ?? 0);
 							});
 
-							// 2) Marcar cambios por-campo vs. el registro anterior
-							let prev = null;
+							// 2) Construir registro virtual del estado actual para comparar contra el primer histórico
+							const oEditData = this._oDialogEdit && this._oDialogEdit.getModel("editModel")
+								? this._oDialogEdit.getModel("editModel").getData()
+								: null;
+
+							let prevFromCurrent = null;
+							if (oEditData) {
+								prevFromCurrent = {
+									Empresa: oEditData.Empresa,
+									Idauto: oEditData.Idauto,
+									IdBde: oEditData.IdBde,
+									IdPagotran: oEditData.IdPagoTran,
+									Descripcion: oEditData.Descripcion,
+									FechaInicio: oEditData.FechaInicio,
+									FechaFin: oEditData.FechaFin,
+									FechaEntrada: oEditData.FechaEntrada,
+									Elemento: oEditData.Elemento,
+									Nemo: oEditData.Nemo,
+									Resolucion: oEditData.Resolucion,
+									Cebe: oEditData.Cebe,
+									Ceco: oEditData.Ceco,
+									Remuneracion: oEditData.Remuneracion ? "X" : "",
+									Penaliza: oEditData.Penaliza ? "X" : "",
+									Flagperdidarem: oEditData.Flagperdidarem ? "X" : ""
+								};
+							}
+
+							// 3) Marcar cambios por-campo vs. el registro anterior (el primero se compara contra el actual)
+							let prev = prevFromCurrent;
 							for (const rec of arr) {
 								rec._changed = false;
-								rec._changedFields = {}; // ej: { DESDE: true, PREMIO: true }
+								rec._changedFields = {}; // ej: { FechaInicio: true, Penaliza: true }
 
 								if (prev) {
 									compareFields.forEach(f => {

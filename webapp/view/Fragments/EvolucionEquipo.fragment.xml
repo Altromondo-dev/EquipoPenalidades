@@ -8,6 +8,7 @@
                 <Column width="8em"><Text text="Codigo"/></Column>
                 <Column width="6em"><Text text="ID BDE"/></Column>
                 <Column width="7em"><Text text="ID PagoTran"/></Column>
+                <Column width="14em"><Text text="{i18n>ed_desc}"/></Column>
                 <Column width="8em"><Text text="Fecha desde"/></Column>
                 <Column width="8em"><Text text="Fecha hasta"/></Column>
                 <Column width="8em"><Text text="Fecha E. Comercial"/></Column>
@@ -17,9 +18,8 @@
                 <Column width="8em" visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'}"><Text text="Km Lineas (Longitud)"/></Column>
                 <Column width="7em" visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isTrafo'}"><Text text="MVA (Potencia)"/></Column>
                 <Column width="7em" visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isReactor'}"><Text text="MVAr (Potencia)"/></Column>
-                <Column width="14em" visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isConexion'}"><Text text="Descripción"/></Column>
                 <Column width="9em" visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isConexion'}"><Text text="Estación"/></Column>
-                <Column width="6em" visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'}"><Text text="Clase Penaliz."/></Column>
+                <Column width="10em" visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'}"><Text text="{i18n>ed_clase_pen}"/></Column>
                 <Column width="6em"><Text text="Elemento"/></Column>
                 <Column width="10em"><Text text="Observaciones"/></Column>
                 <Column width="6em"><Text text="Coef Superv"/></Column>
@@ -29,6 +29,9 @@
                 <Column width="5em"><Text text="Remun."/></Column>
                 <Column width="5em"><Text text="Penaliza"/></Column>
                 <Column width="5em"><Text text="Premio"/></Column>
+                <Column width="6em" visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'}"><Text text="{i18n>ed_KmN}"/></Column>
+                <Column width="7em" visible="{= ${path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'} &amp;&amp; ${viewModel>/sociedad} === '100' }"><Text text="{i18n>ed_KmCE}"/></Column>
+                <Column width="6em" visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'}"><Text text="{i18n>ed_KmS}"/></Column>
                 <Column width="3.5em"><Text text=""/></Column>
             </columns>
 
@@ -51,6 +54,11 @@
                             text="{historicoEquipoModel>ID_PAGOTRAN}"
                             state="{path:'historicoEquipoModel>_changedFields/ID_PAGOTRAN', formatter: '.formatter.stateForChanged'}"
                             inverted="{= ${historicoEquipoModel>_changedFields/ID_PAGOTRAN} }"/>
+
+                        <ObjectStatus
+                            text="{historicoEquipoModel>DESCRIPCION}"
+                            state="{path:'historicoEquipoModel>_changedFields/DESCRIPCION', formatter: '.formatter.stateForChanged'}"
+                            inverted="{= ${historicoEquipoModel>_changedFields/DESCRIPCION} }"/>
 
                         <ObjectStatus
                             text="{ path:'historicoEquipoModel>DESDE', formatter: '.formatter.formatDateFromYYYYMMDD' }"/>
@@ -97,10 +105,6 @@
                             state="{path:'historicoEquipoModel>_changedFields/POTENCIA', formatter: '.formatter.stateForChanged'}"
                             inverted="{= ${historicoEquipoModel>_changedFields/POTENCIA} }"
                             visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isReactor'}"/>
-
-                        <ObjectStatus
-                            text="{historicoEquipoModel>DESCRIPCION}"
-                            visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isConexion'}"/>
 
                         <ObjectStatus
                             text="{historicoEquipoModel>UBICACION}"
@@ -156,6 +160,24 @@
                             text="{= ${historicoEquipoModel>FLAGPERDIDAREM} === 'X' ? 'Si' : 'No' }"
                             state="{path:'historicoEquipoModel>_changedFields/FLAGPERDIDAREM', formatter: '.formatter.stateForChanged'}"
                             inverted="{= ${historicoEquipoModel>_changedFields/FLAGPERDIDAREM} }"/>
+
+                        <ObjectStatus
+                            text="{historicoEquipoModel>KMLINEASNORTE}"
+                            state="{path:'historicoEquipoModel>_changedFields/KMLINEASNORTE', formatter: '.formatter.stateForChanged'}"
+                            inverted="{= ${historicoEquipoModel>_changedFields/KMLINEASNORTE} }"
+                            visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'}"/>
+
+                        <ObjectStatus
+                            text="{historicoEquipoModel>KMLINEASCENTROESTE}"
+                            state="{path:'historicoEquipoModel>_changedFields/KMLINEASCENTROESTE', formatter: '.formatter.stateForChanged'}"
+                            inverted="{= ${historicoEquipoModel>_changedFields/KMLINEASCENTROESTE} }"
+                            visible="{= ${path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'} &amp;&amp; ${viewModel>/sociedad} === '100' }"/>
+
+                        <ObjectStatus
+                            text="{historicoEquipoModel>KMLINEASSUR}"
+                            state="{path:'historicoEquipoModel>_changedFields/KMLINEASSUR', formatter: '.formatter.stateForChanged'}"
+                            inverted="{= ${historicoEquipoModel>_changedFields/KMLINEASSUR} }"
+                            visible="{path: 'editModel>/PtoCon', formatter: '.formatter.isLinea'}"/>
 
                         <Button icon="sap-icon://search" tooltip="Ver detalles"
                                 press=".onVerDetalleHistorico" type="Emphasized"/>

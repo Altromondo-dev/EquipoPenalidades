@@ -86,7 +86,7 @@
                 </table:Column> -->
 
                 <table:Column width="8rem" filterProperty="FechaInicio" sortProperty="FechaInicio">
-                    <Label text="{i18n>tb_desde}" wrapping="true" design="Bold"/>
+                    <Label text="Fecha Inicio" wrapping="true" design="Bold"/>
                     <table:customData>
                         <core:CustomData key="p13nData" value='\{"columnKey": "FechaInicio","columnIndex":"11", "isCurrency": false, "leadingProperty": "FechaInicio", "sortProperty": "FechaInicio", "filterProperty": "FechaInicio", "type": "date" }'/>
                     </table:customData>
@@ -95,7 +95,7 @@
                     </table:template>
                 </table:Column>
                 <table:Column width="8rem" filterProperty="FechaFin" sortProperty="FechaFin">
-                    <Label text="{i18n>tb_hasta}" wrapping="true" design="Bold"/>
+                    <Label text="Fecha Fin" wrapping="true" design="Bold"/>
                     <table:customData>
                         <core:CustomData key="p13nData" value='\{"columnKey": "FechaFin","columnIndex":"12", "isCurrency": false, "leadingProperty": "FechaFin", "sortProperty": "FechaFin", "filterProperty": "FechaFin", "type": "date" }'/>
                     </table:customData>

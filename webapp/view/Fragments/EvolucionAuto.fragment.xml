@@ -5,7 +5,7 @@
         <Table items="{historicoAutoModel>/}">
             <columns>
                 <Column><Text text="Idauto"/></Column>
-                <Column><Text text="Bde"/></Column>
+                <Column><Text text="IdBDE"/></Column>
                 <Column><Text text="Pagotran"/></Column>
                 <Column><Text text="Descripción"/></Column>
                 <Column><Text text="Fecha Inicio"/></Column>
@@ -38,7 +38,7 @@
                             inverted="{= ${historicoAutoModel>_changedFields/IdPagotran} }"/>
 
                         <ObjectStatus
-                            text="{ path:'historicoAutoModel>Descripcion', formatter: '.formatter.formatDateFromYYYYMMDD2' }"
+                            text="{historicoAutoModel>Descripcion}"
                             state="{path:'historicoAutoModel>_changedFields/Descripcion', formatter: '.formatter.stateForChanged'}"
                             inverted="{= ${historicoAutoModel>_changedFields/Descripcion} }"/>
 
