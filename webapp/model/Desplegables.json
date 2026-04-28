@@ -325,12 +325,6 @@
 		},
 		{
 			"Empresa": "300",
-			"Tipo": "L5",
-			"Grupo": "001",
-			"Descripcion": "LÍNEA DE 500 KV"
-		},
-		{
-			"Empresa": "300",
 			"Tipo": "L6",
 			"Grupo": "001",
 			"Descripcion": "LÍNEA DE 66 KV"
@@ -357,7 +351,7 @@
 			"Empresa": "300",
 			"Tipo": "P4",
 			"Grupo": "006",
-			"Descripcion": "CONEXIÓN DE 345 KV"
+			"Descripcion": "CONEXIÓN DE 13,2 KV"
 		},
 		{
 			"Empresa": "300",
